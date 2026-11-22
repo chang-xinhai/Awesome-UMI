@@ -4123,20 +4123,27 @@
     "resource-4c5fbdc603": {
       "id": "resource-4c5fbdc603",
       "name": "UMI Arena competition and evaluation",
-      "verified": "2026-11-20",
+      "verified": "2026-11-22",
       "datasetUrl": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena",
       "access": "Approval required",
-      "accessNote": "The training set is for registered teams with a signed data-sharing agreement. Viewing evaluation rankings and trial recordings requires separate Hugging Face approval.",
+      "accessNote": "All five training parts require manual approval and acceptance of AIRoA’s dataset terms. Separate training and trial-recording access requests apply.",
       "license": null,
-      "formats": [],
-      "observations": [],
+      "formats": [
+        "LeRobot v3.0"
+      ],
+      "observations": [
+        "Dual wrist RGB",
+        "Bimanual proprioception"
+      ],
       "reportedScale": {
-        "hours": 580,
-        "hoursQualifier": "approximate"
+        "hours": 17853.7,
+        "episodes": 8900784,
+        "frames": 1928196841
       },
       "publicScale": {},
       "scopeNotes": [
-        "The organizers report about 580 hours available initially to eligible teams. The 20,000-hour figure is the planned expansion."
+        "Sum of the five publisher cards: 6,588.1 + 2,075.4 + 2,013.2 + 3,934.7 + 3,242.3 recorded hours. The sum excludes the separately listed initial 579.9-hour package (336,543 primitive-action episodes).",
+        "The five cards report two wrist RGB camera streams. Task counts from the parts are not summed because task names can repeat."
       ],
       "sources": [
         {
@@ -4150,19 +4157,39 @@
           "checked": "2026-11-20"
         },
         {
-          "url": "https://umi-arena.airoa.io/results",
-          "supports": "Ranking rules and evaluation access instructions",
-          "checked": "2026-11-20"
-        },
-        {
           "url": "https://huggingface.co/datasets/airoa-org/umi-evaluation-franka_yubi_real",
           "supports": "Gated evaluation recordings",
           "checked": "2026-11-20"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-01-6k6",
+          "supports": "Part 1: reported hours, episodes, frames, dual camera names and access agreement",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-02-2k1",
+          "supports": "Part 2: reported hours, episodes, frames, dual camera names and access agreement",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-03-2k0",
+          "supports": "Part 3: reported hours, episodes, frames, dual camera names and access agreement",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-04-3k9",
+          "supports": "Part 4: reported hours, episodes, frames, dual camera names and access agreement",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-05-3k2",
+          "supports": "Part 5: reported hours, episodes, frames, dual camera names and access agreement",
+          "checked": "2026-11-22"
         }
       ],
       "unknownFields": [
-        "Final released training volume",
-        "Dataset license standard identifier"
+        "Overlap of example recordings across different releases",
+        "Standard SPDX identifier for the custom access terms"
       ],
       "evidenceLevel": "Official workshop and Hugging Face access metadata"
     },
@@ -4533,6 +4560,52 @@
         "Stereo extrinsics and metric depth calibration"
       ],
       "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-6c5130d092": {
+      "id": "resource-6c5130d092",
+      "name": "SROI V2 Strawberry Picking",
+      "verified": "2026-11-22",
+      "datasetUrl": "https://huggingface.co/datasets/zfff/sroiv2_strawberry_picking_lab_1459_occlusion",
+      "access": "Public files",
+      "license": "Apache-2.0",
+      "formats": [
+        "LeRobot v3.0",
+        "Parquet",
+        "MP4"
+      ],
+      "observations": [
+        "Single recorded RGB video stream in the released LeRobot downloads",
+        "7D end-effector pose and gripper target"
+      ],
+      "reportedScale": {
+        "episodes": 1559,
+        "frames": 149796
+      },
+      "publicScale": {
+        "episodes": 1559,
+        "frames": 149796
+      },
+      "scopeNotes": [
+        "1,459 training episodes (140,522 frames) and 100 validation episodes (9,274 frames), both at 30 Hz.",
+        "The capture rig records left and right IR; the released LeRobot schemas expose only the color MP4 and action targets. The project separately shows a synchronized three-stream example."
+      ],
+      "sources": [
+        {
+          "url": "https://agroboticsresearch.github.io/sroi_datasets/",
+          "supports": "Acquisition, preprocessing and published feature schema",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/zfff/sroiv2_strawberry_picking_lab_1459_occlusion/blob/main/meta/info.json",
+          "supports": "Training metadata",
+          "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/zfff/sroiv2_strawberry_picking_lab_validation/blob/main/meta/info.json",
+          "supports": "Validation metadata",
+          "checked": "2026-11-22"
+        }
+      ]
     }
   }
 }

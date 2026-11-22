@@ -4907,6 +4907,195 @@
         "vision": "Head RGB and gripper RGB",
         "actions": "Gripper TCP pose and jaw signal"
       }
+    },
+    "2608.20546": {
+      "id": "2608.20546",
+      "name": "Koala Gripper",
+      "verified": "2026-11-22",
+      "form": "Matched handheld and robot grippers",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "Xvisio DS80 six-DoF capture tracking",
+      "vision": "Wrist RGB camera",
+      "tactile": {
+        "status": "unknown"
+      },
+      "forceTorque": {
+        "status": "unknown"
+      },
+      "actionSpace": "Tool pose and two independently controlled underactuated fingers",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "hardwareAvailability": "Physical prototypes and deployment results shown.",
+      "evidence": [
+        {
+          "url": "https://koalagripper.rai-inst.com/",
+          "section": "Capture device and robotic counterpart"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.20546v1",
+          "section": "Sensing and learned manipulation"
+        }
+      ],
+      "display": {
+        "form": "Matched handheld and robot grippers",
+        "tracking": "Xvisio DS80 six-DoF capture tracking",
+        "vision": "Wrist RGB camera",
+        "actions": "Tool pose and two independently controlled underactuated fingers"
+      }
+    },
+    "resource-f0f832e8e6": {
+      "id": "resource-f0f832e8e6",
+      "name": "Eucalyptus",
+      "verified": "2026-11-22",
+      "form": "Handheld",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "Xvisio DS80 six-DoF pose with aperture encoder",
+      "vision": "Wide-field-of-view RGB",
+      "tactile": {
+        "status": "unknown"
+      },
+      "forceTorque": {
+        "status": "present",
+        "type": "Two three-axis fingertip force sensors"
+      },
+      "actionSpace": "Gripper pose and directly sensed aperture",
+      "observationSignals": [
+        "Vision",
+        "Force",
+        "Proprioception"
+      ],
+      "hardwareAvailability": "Characterized research prototype described in the workshop publication.",
+      "evidence": [
+        {
+          "url": "https://rai-inst.com/wp-content/uploads/2026/10/Eucalyptus_CoRL_WorkShop_Updated.pdf",
+          "section": "Figures 1–2 and the system description"
+        }
+      ],
+      "display": {
+        "form": "Handheld",
+        "tracking": "Xvisio DS80 six-DoF pose with aperture encoder",
+        "vision": "Wide-field-of-view RGB",
+        "actions": "Gripper pose and directly sensed aperture"
+      }
+    },
+    "resource-5a2b8d2a93": {
+      "id": "resource-5a2b8d2a93",
+      "name": "EgoYUBIs",
+      "verified": "2026-11-22",
+      "form": "Bimanual YUBI and Aria headset",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "Head-to-gripper marker-cube tracking with wrist-camera SLAM",
+      "vision": "Head-mounted Aria and wrist cameras",
+      "tactile": {
+        "status": "unknown"
+      },
+      "forceTorque": {
+        "status": "unknown"
+      },
+      "actionSpace": "Bimanual gripper demonstration trajectories",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "hardwareAvailability": "Portable research setup shown in the author poster.",
+      "evidence": [
+        {
+          "url": "https://masatate.github.io/",
+          "section": "Project description and hardware visualization"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1bQzqF4diHujTypDE5SHbPOeZblIA47lr/view",
+          "section": "Author poster"
+        }
+      ],
+      "display": {
+        "form": "Bimanual YUBI and Aria headset",
+        "tracking": "Head-to-gripper marker-cube tracking with wrist-camera SLAM",
+        "vision": "Head-mounted Aria and wrist cameras",
+        "actions": "Bimanual gripper demonstration trajectories"
+      }
+    },
+    "resource-82d70f0fa2": {
+      "id": "resource-82d70f0fa2",
+      "name": "LUMI Collector",
+      "verified": "2026-11-22",
+      "form": "Handheld recorder module",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "MPU-6050 IMU in a GoPro-compatible gpmd track",
+      "vision": "IMX477 camera with a 180° fisheye lens",
+      "tactile": {
+        "status": "unknown"
+      },
+      "forceTorque": {
+        "status": "unknown"
+      },
+      "actionSpace": "Recorder provides video and IMU inputs to the UMI capture pipeline",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "hardwareAvailability": "Published enclosure STEP/STLs, parts list and build instructions.",
+      "evidence": [
+        {
+          "url": "https://github.com/solarian-dev/solarian-lumi-collector",
+          "section": "Operating principle, optics, IMU and released enclosure"
+        }
+      ],
+      "display": {
+        "form": "Handheld recorder module",
+        "tracking": "MPU-6050 IMU in a GoPro-compatible gpmd track",
+        "vision": "IMX477 camera with a 180° fisheye lens",
+        "actions": "Recorder provides video and IMU inputs to the UMI capture pipeline"
+      }
+    },
+    "resource-6c5130d092": {
+      "id": "resource-6c5130d092",
+      "name": "SROI V2",
+      "verified": "2026-11-22",
+      "form": "Handheld or robot-mounted parallel gripper",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "Stereo visual SLAM and AprilTag aperture recovery",
+      "vision": "D405 left/right IR and RGB, 640×480 at 30 Hz",
+      "tactile": {
+        "status": "unknown"
+      },
+      "forceTorque": {
+        "status": "unknown"
+      },
+      "actionSpace": "6-DoF end-effector pose and gripper target",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "hardwareAvailability": "Published CAD, BOM, assembly guide, capture and processing.",
+      "evidence": [
+        {
+          "url": "https://agroboticsresearch.github.io/sroi_v2/",
+          "section": "Sensor and mechanism specification"
+        },
+        {
+          "url": "https://agroboticsresearch.github.io/sroi_datasets/",
+          "section": "LeRobot observation and action schema"
+        }
+      ],
+      "display": {
+        "form": "Handheld or robot-mounted parallel gripper",
+        "tracking": "Stereo visual SLAM and AprilTag aperture recovery",
+        "vision": "D405 left/right IR and RGB, 640×480 at 30 Hz",
+        "actions": "6-DoF end-effector pose and gripper target"
+      }
     }
   },
   "observationSignalsDefinition": "Collector-recorded sensor channels and recovered state outputs verified from primary sources, not necessarily deployed-policy observations. Proprioception includes explicitly recorded/recovered pose, aperture, encoder or joint state. Raw IMU requires evidence of an exposed/recorded channel; tracker internals are insufficient. Audio used only for synchronization is explicitly noted.",

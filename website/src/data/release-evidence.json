@@ -528,7 +528,8 @@
         "Collection workflow uses xense-taccap-lerobot, Apache-2.0; tactile SDK is distributed separately.",
         "The current firmware inventory includes EL05_1.0.5.0.4.bin plus master/slave gripper images, and the SDK ships model-aware motor OTA tools. Bundled motor firmware is a binary release, not firmware source; no RS00 motor image is shipped.",
         "The merged SDK source implements V2.10 calibration with image resolution for fisheye intrinsics. The official documentation lists 1.3.0 release candidate firmware support and 1.3.1 compatibility. The repository firmware inventory is separate.",
-        "The Developer Kit has public collection code. The Backpack Kit uses a separate closed collector. Named public TacVerse LeRobot samples include both head-eye streams."
+        "The Developer Kit has public collection code. The Backpack Kit uses a separate closed collector. Named public TacVerse LeRobot samples include both head-eye streams.",
+        "The manufacturer’s November 19 demonstration release contains 100 LeRobot v3 episodes with separate left and right head RGB, two wrist RGB and four optical tactile streams."
       ],
       "evidence": [
         {
@@ -562,10 +563,14 @@
         {
           "url": "https://huggingface.co/datasets/TacVerse/xtac-umi-g1-insert-an-optical-transceiver/tree/main/videos",
           "section": "Public head stereo sample: left/right + wrist + tactile"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Xense/xtac-umi-g1-pick-place-261119/blob/main/meta/info.json",
+          "section": "Publisher metadata: 100 episodes, 30 Hz and eight video features"
         }
       ],
       "commercial": true,
-      "verified": "2026-11-21"
+      "verified": "2026-11-22"
     },
     "resource-e07d628c06": {
       "status": "partial",
@@ -2248,32 +2253,38 @@
       ]
     },
     "2610.17521": {
-      "verified": "2026-10-21",
-      "status": "unknown",
-      "hardwareStatus": "Not applicable to this software / policy / evaluation work",
-      "softwareStatus": "Evaluation implementation not independently verified",
-      "hardwareLicense": null,
-      "softwareLicense": null,
+      "verified": "2026-11-22",
+      "status": "partial",
+      "hardwareStatus": "Evaluation stack for Franka FR3 and YUBI grippers",
+      "softwareStatus": "Runnable MuJoCo / 3DGS evaluation source (Apache-2.0)",
+      "modelStatus": "Gated π₀.₅ checkpoints; Gemma terms",
+      "dataStatus": "Gated 3DGS backgrounds, object meshes and Franka assets",
+      "softwareLicense": "Apache-2.0",
+      "dataLicense": "CC BY 4.0 scene captures; asset licenses vary",
       "notes": [
-        "The paper evaluates real-to-sim ranking under dual fisheye YUBI-style observations. It reports task-dependent reconstruction sensitivity, not a generally validated scene-acceptance rule.",
-        "The paper-linked AIRoA project endpoint was unavailable during this check. The verified first-author page links a supplementary-results repository; a runnable pipeline and evaluation code are still planned. Supplementary plots/tables are not a released implementation."
+        "The linked release covers the Flat and Duo Franka FR3 rigs, two rooms, three tasks and 24 configured evaluation profiles. The paper also reports a TX-G2 setup.",
+        "The figure shows the composited observation supplied to the policy. Scene fidelity changed policy rankings in the reported experiments."
       ],
       "evidence": [
         {
-          "url": "https://arxiv.org/html/2610.17521",
-          "section": "Paper method / experimental setup"
+          "url": "https://arxiv.org/abs/2610.17521",
+          "section": "Technical report and evaluation scope"
         },
         {
-          "url": "https://arxiv.org/pdf/2610.17521",
-          "section": "First page: AIRoA first institution; full technical report"
+          "url": "https://research.airoa.io/publications/yubi-real2sim/",
+          "section": "Official project, scene and wrist-view examples"
         },
         {
-          "url": "https://hirotin.github.io/YUBI-Real2Sim.github.io/",
-          "section": "Author identity matches paper; Resources explicitly says runnable pipeline / evaluation code are planned"
+          "url": "https://github.com/airoa-org/yubi-real2sim",
+          "section": "Executable simulator code, Docker instructions, release configs and license"
         },
         {
-          "url": "https://github.com/Hirotin/YUBI-Real2Sim",
-          "section": "Current tree / README: supplementary results and clarifications, no implementation sources or license"
+          "url": "https://huggingface.co/datasets/airoa-org/yubi-real2sim-assets",
+          "section": "Asset repositories and per-component licenses"
+        },
+        {
+          "url": "https://huggingface.co/airoa-org/yubi-real2sim-policies",
+          "section": "Published model card and OCDBT checkpoint shard listings"
         }
       ]
     },
@@ -3030,13 +3041,14 @@
       ]
     },
     "2611.07229": {
-      "verified": "2026-11-15",
+      "verified": "2026-11-22",
       "status": "partial",
       "softwareStatus": "Apache-2.0 training and inference source; separate RoboTwin-UMI benchmark implementation",
       "modelStatus": "Pretrain checkpoint shard accessible by HTTP range (206); separate RoboTwin-UMI checkpoint files are listed.",
       "softwareLicense": "Apache-2.0; external pretrained components have separate terms",
       "notes": [
-        "605 h is the paper-reported UMI pretraining corpus; public release of the complete corpus is not established. Declared model license concerns published model files; separately retrieved backbones retain their terms."
+        "605 h is the paper-reported UMI pretraining corpus; public release of the complete corpus is not established. Declared model license concerns published model files; separately retrieved backbones retain their terms.",
+        "The GenRobot DAS rig rectifies the middle/right camera pair, estimates disparity using Fast FoundationStereo, converts it with calibrated stereo geometry, and maps the depth back into the native fisheye frame."
       ],
       "evidence": [
         {
@@ -3054,6 +3066,10 @@
         {
           "url": "https://arxiv.org/html/2611.07229v1",
           "section": "Training data and evaluation scope"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.07229v1#S3.F3",
+          "section": "Figure 3 and section 3.1: calibrated stereo depth and fisheye reprojection"
         }
       ]
     },
@@ -3249,6 +3265,116 @@
         {
           "url": "https://arxiv.org/html/2611.14048v1#A2.SS1",
           "section": "Pretraining source mix and learning roles"
+        }
+      ]
+    },
+    "2608.20546": {
+      "verified": "2026-11-22",
+      "status": "unknown",
+      "hardwareStatus": "Published research prototypes",
+      "softwareStatus": "Source release unverified",
+      "notes": [
+        "Application demonstrations and the interactive CAD visualization are available on the project page."
+      ],
+      "evidence": [
+        {
+          "url": "https://koalagripper.rai-inst.com/",
+          "section": "Capture/robot system and demonstrations"
+        }
+      ]
+    },
+    "resource-f0f832e8e6": {
+      "verified": "2026-11-22",
+      "status": "unknown",
+      "hardwareStatus": "Published workshop prototype",
+      "softwareStatus": "Source release unverified",
+      "notes": [
+        "The paper contains sensing and system characterization."
+      ],
+      "evidence": [
+        {
+          "url": "https://rai-inst.com/wp-content/uploads/2026/10/Eucalyptus_CoRL_WorkShop_Updated.pdf",
+          "section": "Public full workshop paper"
+        },
+        {
+          "url": "https://rai-inst.com/resources/workshop/eucalyptus-a-high-fidelity-multimodal-umi/",
+          "section": "Official institute publication"
+        }
+      ]
+    },
+    "resource-5a2b8d2a93": {
+      "verified": "2026-11-22",
+      "status": "unknown",
+      "hardwareStatus": "Public author poster",
+      "softwareStatus": "Source release unverified",
+      "notes": [
+        "The poster documents the portable YUBI and Aria setup."
+      ],
+      "evidence": [
+        {
+          "url": "https://drive.google.com/file/d/1bQzqF4diHujTypDE5SHbPOeZblIA47lr/view",
+          "section": "Author poster"
+        },
+        {
+          "url": "https://masatate.github.io/",
+          "section": "Author publication and project media"
+        }
+      ]
+    },
+    "resource-82d70f0fa2": {
+      "verified": "2026-11-22",
+      "status": "open",
+      "hardwareStatus": "Published enclosure CAD (Apache-2.0)",
+      "softwareStatus": "Open-source recorder (Apache-2.0)",
+      "hardwareLicense": "Apache-2.0",
+      "softwareLicense": "Apache-2.0",
+      "notes": [
+        "The repository license covers the collector design and software. Third-party component models retain their terms."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/solarian-dev/solarian-lumi-collector",
+          "section": "Original repository code, enclosure files and license"
+        }
+      ]
+    },
+    "resource-6c5130d092": {
+      "verified": "2026-11-22",
+      "status": "open",
+      "hardwareStatus": "Released CAD, BOM and assembly guide",
+      "softwareStatus": "Released acquisition and dataset processing tools",
+      "dataLicense": "Apache-2.0",
+      "notes": [
+        "The linked train and validation dataset cards label the LeRobot datasets Apache-2.0. Dataset terms are independent of hardware and software licenses."
+      ],
+      "evidence": [
+        {
+          "url": "https://agroboticsresearch.github.io/sroi_v2/",
+          "section": "Capture device, hardware and code links"
+        },
+        {
+          "url": "https://agroboticsresearch.github.io/sroi_datasets/",
+          "section": "Data formats and download links"
+        }
+      ]
+    },
+    "resource-37d6299750": {
+      "verified": "2026-11-22",
+      "status": "open",
+      "hardwareStatus": "Uses the existing YUBI Gloves and Meta Quest",
+      "softwareStatus": "Apache-2.0 source and an APK release",
+      "softwareLicense": "Apache-2.0",
+      "notes": [
+        "Local headset capture uses MCAP with RGB streams. Export produces LeRobot v2.1."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/airoa-org/yubi-go",
+          "section": "Capture manual and source"
+        },
+        {
+          "url": "https://github.com/airoa-org/yubi-go/releases/tag/v0.1.0",
+          "section": "APK release and notices"
         }
       ]
     }
