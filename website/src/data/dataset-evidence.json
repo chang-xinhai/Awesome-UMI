@@ -6,18 +6,18 @@
     "2606.10244": {
       "id": "2606.10244",
       "name": "YUBI",
-      "verified": "2026-10-16",
+      "verified": "2026-11-24",
       "datasetUrl": "https://yubi.airoa.io/",
       "access": "Coming soon",
-      "accessNote": "Project dataset button still says Coming Soon; full corpus is not confirmed downloadable.",
+      "accessNote": "The project still marks full dataset download forthcoming. AIRoA publishes separately gated UMI Arena datasets.",
       "license": null,
       "formats": [
-        "LeRobot"
+        "LeRobot v3.0"
       ],
       "fps": 30,
       "observations": [
         "Wrist RGB",
-        "Top-view stereo RGB",
+        "Center RGB",
         "6-DoF gripper pose",
         "Gripper aperture",
         "Sub-action annotations"
@@ -30,23 +30,49 @@
         "Toyota ELEY"
       ],
       "reportedScale": {
-        "hours": 8434,
-        "episodes": 1200000,
+        "hours": 54560,
+        "episodes": 5560000,
         "episodesQualifier": "rounded",
-        "tasks": 119,
-        "collectionDesks": 22,
-        "operators": 179
+        "tasks": 1300,
+        "collectionDesks": 44,
+        "operators": 363
       },
       "publicScale": {},
       "scopeNotes": [
-        "Collection desks are not environment count. Full corpus release is pending; the separately gated UMI Arena competition subset is a different release."
+        "The November 23 v2 reports 54,560 hours, 5.56M grouped episodes and roughly 25.5M sub-action video–language–action pairs. The 8,434-hour subset is used for pretraining.",
+        "Collection desks are distinct from environments. The five gated UMI Arena training repositories are a separate release with primitive-action episode counts.",
+        "The stationary D435 captures RGB and depth for preprocessing. Appendix E.3 describes three released RGB views. Appendix E.2 lists CC BY-NC-SA 4.0 as the planned release licence."
       ],
       "sources": [
         {
+          "url": "https://arxiv.org/html/2606.10244v2#S4",
+          "supports": "Revised corpus statistics and sensor schema",
+          "checked": "2026-11-24",
+          "published": "2026-11-23"
+        },
+        {
+          "url": "https://arxiv.org/html/2606.10244v2#S6",
+          "supports": "8,434-hour policy pretraining subset",
+          "checked": "2026-11-24",
+          "published": "2026-11-23"
+        },
+        {
           "url": "https://yubi.airoa.io/",
-          "supports": "Scale, 30-Hz LeRobot format, observations, embodiments, Coming Soon status",
-          "checked": "2026-10-16",
+          "supports": "Project download remains marked Coming Soon",
+          "checked": "2026-11-24",
           "published": null
+        },
+        {
+          "url": "https://huggingface.co/airoa-org/datasets",
+          "supports": "Separately listed, approval-gated UMI Arena releases",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://arxiv.org/html/2606.10244v2#A4.SS3",
+          "supports": "LeRobot v3.0 format, synchronized streams and release schema",
+          "checked": "2026-11-24",
+          "published": "2026-11-23"
         }
       ],
       "unknownFields": [
@@ -529,10 +555,10 @@
     "2402.10329": {
       "id": "2402.10329",
       "name": "UMI original datasets",
-      "verified": "2026-10-19",
+      "verified": "2026-11-24",
       "datasetUrl": "https://umi-data.github.io/",
       "access": "Public download",
-      "accessNote": null,
+      "accessNote": "The official Stanford Hugging Face mirror includes processed Zarr, raw MP4, and SLAM workspaces under MIT.",
       "license": "MIT",
       "formats": [
         "Zarr",
@@ -558,7 +584,8 @@
       "scopeNotes": [
         "Four semantic task families; cup arrangement has separate lab/in-the-wild releases.",
         "Raw MP4 counts exceed filtered Zarr counts: cloth249 vs372; tossing284 vs296; cup lab305 vs331; cup wild1447/30env vs2795/71env.",
-        "Do not sum task environments as unique environments."
+        "Do not sum task environments as unique environments.",
+        "The Hugging Face snapshot deduplicates original packaging files; roughly 774 GB covers raw data and derived workspaces as well as filtered training datasets."
       ],
       "sources": [
         {
@@ -571,6 +598,12 @@
           "url": "https://umi-data.github.io/#data-format",
           "supports": "59.94 Hz aligned Zarr schema: camera RGB, EEF xyz/axis-angle, gripper width and episode boundaries",
           "checked": "2026-10-16",
+          "published": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface",
+          "supports": "Official MIT mirror, task folders, and deduplicated layout",
+          "checked": "2026-11-24",
           "published": null
         }
       ],
@@ -638,7 +671,8 @@
         "https://real.stanford.edu/umi/data/cup_arrangement/cup_in_the_lab.zarr.zip",
         "https://real.stanford.edu/umi/data/cup_arrangement/cup_in_lab_mp4s.zip",
         "https://real.stanford.edu/umi/data/cup_in_the_wild/cup_in_the_wild.zarr.zip",
-        "https://real.stanford.edu/umi/data/cup_in_the_wild/cup_in_the_wild_mp4s.zip"
+        "https://real.stanford.edu/umi/data/cup_in_the_wild/cup_in_the_wild_mp4s.zip",
+        "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface"
       ],
       "accessCheck": {
         "checked": "2026-10-19",
@@ -4123,10 +4157,10 @@
     "resource-4c5fbdc603": {
       "id": "resource-4c5fbdc603",
       "name": "UMI Arena competition and evaluation",
-      "verified": "2026-11-22",
+      "verified": "2026-11-24",
       "datasetUrl": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena",
       "access": "Approval required",
-      "accessNote": "All five training parts require manual approval and acceptance of AIRoA’s dataset terms. Separate training and trial-recording access requests apply.",
+      "accessNote": "All five training parts require manual approval. The combined Franka/G2 and G2-only evaluation recordings use separate evaluation terms.",
       "license": null,
       "formats": [
         "LeRobot v3.0"
@@ -4143,7 +4177,8 @@
       "publicScale": {},
       "scopeNotes": [
         "Sum of the five publisher cards: 6,588.1 + 2,075.4 + 2,013.2 + 3,934.7 + 3,242.3 recorded hours. The sum excludes the separately listed initial 579.9-hour package (336,543 primitive-action episodes).",
-        "The five cards report two wrist RGB camera streams. Task counts from the parts are not summed because task names can repeat."
+        "The five cards report two wrist RGB camera streams. Task counts from the parts are not summed because task names can repeat.",
+        "The combined evaluation card includes both robots despite its URL. From October 26 onward the gripper values are stored in the named order. The leaderboard ranks only those re-evaluations."
       ],
       "sources": [
         {
@@ -4154,11 +4189,6 @@
         {
           "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena",
           "supports": "Gated competition training set",
-          "checked": "2026-11-20"
-        },
-        {
-          "url": "https://huggingface.co/datasets/airoa-org/umi-evaluation-franka_yubi_real",
-          "supports": "Gated evaluation recordings",
           "checked": "2026-11-20"
         },
         {
@@ -4185,13 +4215,36 @@
           "url": "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena-05-3k2",
           "supports": "Part 5: reported hours, episodes, frames, dual camera names and access agreement",
           "checked": "2026-11-22"
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/umi-evaluation-franka_yubi_real",
+          "supports": "Combined Franka/G2 evaluation recordings and swapped-gripper correction",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/airoa-org/umi-evaluation-g2_yubi_real",
+          "supports": "Separate G2 evaluation recordings and evaluation terms",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://umi-arena.airoa.io/results",
+          "supports": "Rankings and scoring rules for the re-evaluation",
+          "checked": "2026-11-24",
+          "published": null
         }
       ],
       "unknownFields": [
         "Overlap of example recordings across different releases",
         "Standard SPDX identifier for the custom access terms"
       ],
-      "evidenceLevel": "Official workshop and Hugging Face access metadata"
+      "evidenceLevel": "Official workshop and Hugging Face access metadata",
+      "downloadLinks": [
+        "https://huggingface.co/datasets/airoa-org/yubi-corl2026-umi-arena",
+        "https://huggingface.co/datasets/airoa-org/umi-evaluation-franka_yubi_real",
+        "https://huggingface.co/datasets/airoa-org/umi-evaluation-g2_yubi_real"
+      ]
     },
     "resource-811e3a7e3c": {
       "id": "resource-811e3a7e3c",
@@ -4606,6 +4659,135 @@
           "checked": "2026-11-22"
         }
       ]
+    },
+    "resource-02d462b7c6": {
+      "id": "resource-02d462b7c6",
+      "name": "UMI Excavator",
+      "verified": "2026-11-24",
+      "datasetUrl": "https://huggingface.co/datasets/amichaelyu/umi-excavator",
+      "access": "Public download",
+      "accessNote": "The public release contains raw handheld recordings and a training selection manifest.",
+      "license": null,
+      "formats": [
+        "MP4",
+        "TAR",
+        "JSON"
+      ],
+      "fps": null,
+      "observations": [
+        "1280 × 720 bucket RGB",
+        "208 Hz IMU",
+        "Camera–IMU timing and calibration"
+      ],
+      "action": "Reconstructed bucket pose and IK-derived joint targets for policy training",
+      "embodiments": [
+        "Handheld scooping bucket",
+        "Tabletop RC excavator"
+      ],
+      "reportedScale": {},
+      "publicScale": {
+        "episodes": 85,
+        "minutes": 9,
+        "tasks": 1
+      },
+      "scopeNotes": [
+        "The author data card reports 85 physical demonstrations and about nine minutes of capture. The published models use 42 training recordings and four holdout recordings.",
+        "The raw files do not include measured excavator joint angles. The training targets are derived from vision, inertial smoothing, and IK in a MuJoCo twin."
+      ],
+      "unknownFields": [
+        "Dataset licence",
+        "Camera sampling rate"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/amichaelyu/umi-excavator",
+          "supports": "Raw layouts, sensors, selection, and limitations",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://www.yumichael.com/api/assets/michaelyu469712409008.pdf#page=3",
+          "supports": "Derived joint targets and training scope",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://github.com/amichaelyu/excavator-umi",
+          "supports": "Author collection, retargeting, and training pipeline",
+          "checked": "2026-11-24",
+          "published": null
+        }
+      ],
+      "evidenceLevel": "Author paper / open data card and file index",
+      "downloadLinks": [
+        "https://huggingface.co/datasets/amichaelyu/umi-excavator"
+      ],
+      "paperDateProvenance": "CoRL 2026 UMI Arena workshop on November 12, 2026."
+    },
+    "2611.29240": {
+      "id": "2611.29240",
+      "name": "Tacumi",
+      "verified": "2026-11-24",
+      "datasetUrl": "https://huggingface.co/datasets/xiangxin0923/realworld_taskumi",
+      "access": "Public download",
+      "accessNote": "Both author repositories expose Parquet episode files without gating.",
+      "license": null,
+      "formats": [
+        "LeRobot v2.1",
+        "Parquet"
+      ],
+      "fps": 20,
+      "observations": [
+        "Third-person and wrist RGB",
+        "Bilateral tactile images",
+        "Estimated fingertip force",
+        "Marker motion",
+        "Tracked pose",
+        "Gripper opening"
+      ],
+      "action": "Next-step 6-DoF tool pose, gripper opening and bilateral XYZ fingertip force estimates",
+      "embodiments": [
+        "Quest-tracked Tacumi gripper"
+      ],
+      "reportedScale": {},
+      "publicScale": {
+        "episodes": 658,
+        "frames": 90170,
+        "tasks": 14
+      },
+      "scopeNotes": [
+        "The 175 Taskumi episodes are organized as three pick-and-place scenarios with firm/gentle instructions. UMI+ contributes 483 episodes over eight additional tasks.",
+        "The camera hardware supports depth, while the described datasets contain wrist and third-person RGB. Force is estimated from tactile signals and poses are reconstructed from the handheld tracking stream."
+      ],
+      "unknownFields": [
+        "Dataset licence"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/xiangxin0923/realworld_taskumi",
+          "supports": "Taskumi episode counts, LeRobot schema and tactile / force fields",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/xiangxin0923/realworld_task_umi_plus",
+          "supports": "UMI+ episode counts, task list and release limitations",
+          "checked": "2026-11-24",
+          "published": null
+        },
+        {
+          "url": "https://tacinf.github.io/#tacumi-collection",
+          "supports": "Original author demonstration layout",
+          "checked": "2026-11-24",
+          "published": null
+        }
+      ],
+      "evidenceLevel": "Author project and publicly indexed data files",
+      "downloadLinks": [
+        "https://huggingface.co/datasets/xiangxin0923/realworld_taskumi",
+        "https://huggingface.co/datasets/xiangxin0923/realworld_task_umi_plus"
+      ],
+      "paperDateProvenance": "arXiv v1 submission date; data repositories were created separately."
     }
   }
 }

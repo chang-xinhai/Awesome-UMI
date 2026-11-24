@@ -3377,6 +3377,69 @@
           "section": "APK release and notices"
         }
       ]
+    },
+    "resource-02d462b7c6": {
+      "verified": "2026-11-24",
+      "status": "partial",
+      "hardwareStatus": "Public instructions and calibration",
+      "softwareStatus": "Open source",
+      "hardwareLicense": null,
+      "softwareLicense": "MIT",
+      "notes": [
+        "Repository includes recorder code, firmware, retargeting, fine-tuning and MuJoCo. A separate hardware licence was not established."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/amichaelyu/excavator-umi",
+          "section": "MIT licence and hardware/policy/firmware trees"
+        },
+        {
+          "url": "https://huggingface.co/datasets/amichaelyu/umi-excavator",
+          "section": "Public demonstrations and training selection"
+        }
+      ]
+    },
+    "2611.29240": {
+      "verified": "2026-11-24",
+      "status": "partial",
+      "hardwareStatus": "Public STEP / URDF",
+      "softwareStatus": "VTLA training code available",
+      "hardwareLicense": null,
+      "softwareLicense": null,
+      "notes": [
+        "The VTLA training repository is public. The project-linked Tacumi collection and Tabero X repositories returned HTTP 404 at review. The two handheld data repositories and mixed-policy checkpoint are public."
+      ],
+      "evidence": [
+        {
+          "url": "https://tacinf.github.io/#tacumi-resources",
+          "section": "Hardware, collection and policy references"
+        },
+        {
+          "url": "https://github.com/NathanWu7/T2-VLA",
+          "section": "Public training and inference source"
+        }
+      ]
+    },
+    "2611.28873": {
+      "verified": "2026-11-24",
+      "status": "partial",
+      "hardwareStatus": null,
+      "softwareStatus": "Open source",
+      "hardwareLicense": null,
+      "softwareLicense": "MIT",
+      "notes": [
+        "Author releases cover tokenizer inference code, tokenizer weights, and the associated LeRobot VLA integration."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ahadjawaid/nat",
+          "section": "Public MIT tokenizer source"
+        },
+        {
+          "url": "https://huggingface.co/ahad-j/nat-tokenizer-h32-l4-c6400",
+          "section": "Public MIT tokenizer weights"
+        }
+      ]
     }
   }
 }

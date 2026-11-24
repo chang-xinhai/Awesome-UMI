@@ -162,7 +162,7 @@
     "2606.10244": {
       "id": "2606.10244",
       "name": "YUBI",
-      "verified": "2026-10-16",
+      "verified": "2026-11-24",
       "form": "Finger-aligned handheld bidigital gripper; bimanual",
       "poseTracking": "Quest 3S VR 6-DoF controller tracking; magnetic aperture encoder",
       "vision": "Wrist fisheye; stationary rig adds RealSense D435 overhead; portable setup adds egocentric view",
@@ -191,6 +191,11 @@
           "url": "https://yubi.airoa.io/",
           "section": "Gripper Design; Operation Setup; Robot Policy Deployment",
           "note": "Thumb and index/middle fingers actuate jaws. Quest 3S tracks controllers; a magnetic encoder records aperture. Fixed and portable rigs differ."
+        },
+        {
+          "url": "https://arxiv.org/html/2606.10244v2#S3.SS2",
+          "section": "Revised Operation Setup and Section 6",
+          "note": "D435 RGB/depth is used in preprocessing, while wrist views and trajectory data feed the policy."
         }
       ],
       "corrections": [
@@ -201,15 +206,15 @@
         "Vision",
         "Proprioception"
       ],
-      "observationSignalsNote": "Wrist RGB, top stereo RGB or portable egocentric view, Quest gripper poses and magnetic aperture are recorded. D435 is specified as a workspace view; stored metric depth and raw headset IMU are not verified, so neither Depth nor IMU is added. Dataset channels are broader than the stated wrist-data policy input.",
+      "observationSignalsNote": "Both wrist cameras record RGB. The stationary D435 overhead view includes depth for preprocessing, and the portable setup substitutes an egocentric RGB camera. The policy uses wrist RGB, 6-DoF gripper trajectories, and aperture.",
       "interfaceForms": [
         "Handheld",
         "Mobile"
       ],
       "interfaceFormsNote": "Finger-driven handheld collector; official portable configuration supports multi-room, whole-body/mobile scenarios. Mobile describes collection mode, not a full-body joint-state sensor or a requirement on the deployment robot.",
       "signalsEvidence": {
-        "url": "https://yubi.airoa.io/",
-        "section": "Gripper Design; Operation Setup; Large-Scale Bimanual Dataset; Robot Policy Deployment"
+        "url": "https://arxiv.org/html/2606.10244v2",
+        "section": "Revised sections 3.2, 4, and 6; Appendix E.3"
       },
       "display": {
         "form": "Finger-aligned gripper",
@@ -5095,6 +5100,93 @@
         "tracking": "Stereo visual SLAM and AprilTag aperture recovery",
         "vision": "D405 left/right IR and RGB, 640×480 at 30 Hz",
         "actions": "6-DoF end-effector pose and gripper target"
+      }
+    },
+    "resource-02d462b7c6": {
+      "id": "resource-02d462b7c6",
+      "name": "UMI for Excavators",
+      "verified": "2026-11-24",
+      "form": "Handheld camera–IMU bucket",
+      "poseTracking": "ORB-SLAM3, KLT and IMU batch smoothing",
+      "vision": "Bucket RGB camera",
+      "tactile": {
+        "status": "none",
+        "type": null,
+        "note": "The paper documents camera and IMU sensing on the handheld bucket."
+      },
+      "forceTorque": {
+        "status": "none",
+        "type": null,
+        "note": "The bucket camera and IMU do not measure a contact wrench."
+      },
+      "actionSpace": "Bucket pose retargeted to four tabletop excavator joints with joint limits and soil-contact angle constraints",
+      "hardwareAvailability": "Author setup, firmware, and calibration files are public.",
+      "observationSignals": [
+        "Vision",
+        "IMU"
+      ],
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.yumichael.com/api/assets/michaelyu469712409008.pdf#page=2",
+          "section": "Figure 1 and Section 2",
+          "note": "Handheld bucket recording and digital-twin retargeting."
+        }
+      ],
+      "display": {
+        "form": "Handheld scooping bucket",
+        "tracking": "Visual–inertial reconstruction",
+        "vision": "Bucket RGB",
+        "actions": "Four excavator joint targets"
+      }
+    },
+    "2611.29240": {
+      "id": "2611.29240",
+      "name": "Tacumi",
+      "verified": "2026-11-24",
+      "form": "Handheld haptic-trigger parallel gripper",
+      "poseTracking": "Meta Quest 3 / Touch Plus with calibrated tool transform",
+      "vision": "Wrist RealSense D435i; dataset retains wrist and third-person RGB",
+      "tactile": {
+        "status": "present",
+        "type": "Bilateral Xense G1-WS vision-based tactile fingertips",
+        "note": "Tactile images and marker motion contribute to estimated fingertip force."
+      },
+      "forceTorque": {
+        "status": "present",
+        "type": "Estimated fingertip force and motor-load feedback",
+        "note": "The active trigger reflects motor load. Fingertip force estimates come from the tactile sensors."
+      },
+      "actionSpace": "Tracked 6-DoF tool pose, gripper opening and bilateral force targets",
+      "hardwareAvailability": "Author project publishes STEP and URDF downloads for the handheld and robot-side assembly.",
+      "observationSignals": [
+        "Vision",
+        "Tactile",
+        "Force",
+        "Proprioception"
+      ],
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "evidence": [
+        {
+          "url": "https://tacinf.github.io/#tacumi-hardware",
+          "section": "Hardware and data pipeline",
+          "note": "Hardware, tracking, load feedback and release links."
+        },
+        {
+          "url": "https://huggingface.co/datasets/xiangxin0923/realworld_taskumi",
+          "section": "Dataset schema",
+          "note": "RGB, bilateral tactile, marker motion, force and next-step action fields."
+        }
+      ],
+      "display": {
+        "form": "Handheld tactile gripper",
+        "tracking": "Meta Quest 3",
+        "vision": "Wrist and third-person RGB",
+        "actions": "6-DoF pose + aperture + force"
       }
     }
   },
