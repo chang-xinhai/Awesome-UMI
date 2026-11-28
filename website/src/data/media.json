@@ -3398,5 +3398,133 @@
     "height": 361,
     "reviewed": "2026-11-24",
     "imageType": "RAI Institute research illustration"
+  },
+  {
+    "id": "2611.32353",
+    "name": "Any2Act",
+    "image": "images/catalog/2611.32353-nov28.webp",
+    "imageAlt": "Galbot robot closing a laptop, with the handheld UMI demonstration shown in the inset",
+    "imageSource": "https://any2act.github.io/cross-laptop.webp",
+    "imagePage": "https://any2act.github.io/#cross",
+    "imageType": "Official rollout frame",
+    "credit": "Ziang Ren et al.",
+    "reviewed": "2026-11-28",
+    "width": 900,
+    "height": 506,
+    "summary": "Uses head and wrist RGB plus poses from handheld UMI demonstrations as in-context prompts for a video-action model.",
+    "signals": [
+      "Vision",
+      "Proprioception"
+    ],
+    "attributeSource": "https://any2act.github.io/#cross",
+    "coverType": "Official rollout frame",
+    "coverSource": "https://any2act.github.io/#cross"
+  },
+  {
+    "id": "2611.32260",
+    "name": "EgoLoAF",
+    "image": "images/catalog/2611.32260-nov28.webp",
+    "imageAlt": "Unitree G1 carrying a small box during the real-robot EgoLoAF demonstration",
+    "imageSource": "https://egoloaf.github.io/assets/videos/tissue-to-box.jpg",
+    "imagePage": "https://egoloaf.github.io/",
+    "imageType": "Official physical-demo frame",
+    "credit": "Yiming Zeng et al.",
+    "reviewed": "2026-11-28",
+    "width": 960,
+    "height": 544,
+    "summary": "Retargets egocentric videos for humanoid VLA training and executes through a frozen Torso-UMI controller with RGB-D object feedback.",
+    "signals": [
+      "Vision",
+      "Depth",
+      "Proprioception"
+    ],
+    "attributeSource": "https://egoloaf.github.io/",
+    "coverType": "Official physical-demo frame",
+    "coverSource": "https://egoloaf.github.io/"
+  },
+  {
+    "id": "2611.32101",
+    "name": "Ego2Real",
+    "image": "images/catalog/2611.32101-nov28.webp",
+    "imageAlt": "Human tactile-glove demonstrations and matched two-hand robot rollouts for bottle handover and box rotation",
+    "imageSource": "https://arxiv.org/pdf/2611.32101",
+    "imagePage": "https://arxiv.org/html/2611.32101v1#S3.F5",
+    "imageType": "Paper figure 5 · Human and robot rollouts",
+    "credit": "Ange Bao et al.",
+    "reviewed": "2026-11-28",
+    "width": 980,
+    "height": 676,
+    "summary": "Combines wrist and hand-motion reconstruction from RGB-D plus tactile gloves with contact-supervised residual learning. The deployed actor runs without touch.",
+    "signals": [
+      "Vision",
+      "Depth",
+      "Tactile"
+    ],
+    "attributeSource": "https://arxiv.org/html/2611.32101v1#S3.F5",
+    "coverType": "Paper figure 5 · Human and robot rollouts",
+    "coverSource": "https://arxiv.org/html/2611.32101v1#S3.F5"
+  },
+  {
+    "id": "2611.33158",
+    "name": "OmniAct",
+    "image": "images/catalog/2611.33158-nov28.webp",
+    "imageAlt": "Two wrist-camera views from physical OpenYAM evaluations, with projected kinematic graph overlays",
+    "imageSource": "https://omniact.github.io/static/video/openyam/five.webp",
+    "imagePage": "https://omniact.github.io/",
+    "imageType": "Official real-robot sequence frame · Cropped",
+    "credit": "Xiang Fan et al.",
+    "reviewed": "2026-11-28",
+    "width": 1036,
+    "height": 512,
+    "summary": "Benchmarks cross-embodiment transfer with matched UMI baselines, including a multiview variant and physical Franka and OpenYAM evaluations.",
+    "signals": [
+      "Vision",
+      "Proprioception"
+    ],
+    "attributeSource": "https://omniact.github.io/",
+    "coverType": "Official real-robot sequence frame · Cropped",
+    "coverSource": "https://omniact.github.io/"
+  },
+  {
+    "id": "2611.04870",
+    "name": "PrimeSim",
+    "image": "images/catalog/2611.04870-nov28.webp",
+    "imageAlt": "Matching fisheye views of the Stanford UMI reference trajectory at left and a PrimeSim-generated frame at right.",
+    "imageSource": "https://qyrotech.github.io/PrimeSim-website/#panel-umi",
+    "imagePage": "https://qyrotech.github.io/PrimeSim-website/#panel-umi",
+    "imageType": "Official reference and generated rollout frames · Cropped",
+    "credit": "PrimeBot Research",
+    "reviewed": "2026-11-28",
+    "width": 896,
+    "height": 340,
+    "summary": "Predicts synchronized RGB rollouts from actions and a prompt. UMI data are included in the midtraining mix, and the paper evaluates few-shot adaptation to a Stanford UMI gripper.",
+    "signals": [
+      "Vision",
+      "Proprioception"
+    ],
+    "attributeSource": "https://qyrotech.github.io/PrimeSim-website/#panel-umi",
+    "coverType": "Official reference and generated rollout frames · Cropped",
+    "coverSource": "https://qyrotech.github.io/PrimeSim-website/#panel-umi"
+  },
+  {
+    "id": "2611.12870",
+    "name": "SWAM",
+    "image": "images/catalog/2611.12870-nov28.webp",
+    "imageAlt": "Bimanual robot with two grippers above a striped towel in the author’s SWAM rollout",
+    "imageSource": "https://char-lotte-xia.github.io/swam-official/assets/posters/fold-towel-aug-1.jpg",
+    "imagePage": "https://char-lotte-xia.github.io/swam-official/#panel-towel",
+    "imageType": "Official physical rollout frame",
+    "credit": "Yu Zhou et al.",
+    "reviewed": "2026-11-28",
+    "width": 1240,
+    "height": 698,
+    "summary": "Aligns language, RGB video and actions across general, egocentric, UMI and robot sources, using action supervision only where labels exist.",
+    "signals": [
+      "Vision",
+      "Proprioception"
+    ],
+    "attributeSource": "https://char-lotte-xia.github.io/swam-official/#panel-towel",
+    "coverType": "Official physical rollout frame",
+    "coverSource": "https://char-lotte-xia.github.io/swam-official/#panel-towel"
   }
 ]

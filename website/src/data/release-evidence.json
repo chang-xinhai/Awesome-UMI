@@ -1635,7 +1635,7 @@
       ]
     },
     "2607.15330": {
-      "verified": "2026-10-19",
+      "verified": "2026-11-28",
       "status": "partial",
       "hardwareStatus": "Not applicable to this policy release",
       "softwareStatus": "Open-source inference, fine-tuning and evaluation code",
@@ -1652,6 +1652,14 @@
         {
           "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-5B",
           "section": "Official model checkpoint"
+        },
+        {
+          "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365",
+          "section": "Task-suite fine-tuned weights"
+        },
+        {
+          "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-VLABench",
+          "section": "Task-suite fine-tuned weights"
         }
       ]
     },
@@ -2328,7 +2336,7 @@
       ]
     },
     "2610.23913": {
-      "verified": "2026-10-21",
+      "verified": "2026-11-28",
       "status": "unknown",
       "hardwareStatus": "Not applicable to this software / policy / evaluation work",
       "softwareStatus": "Code / checkpoints not independently verified",
@@ -2346,6 +2354,10 @@
         {
           "url": "https://www.lv-lab.org/umi-wm/",
           "section": "Actual project resource links and demonstrated interfaces"
+        },
+        {
+          "url": "https://www.lv-lab.org/umi-wm/#data",
+          "section": "Sources and synchronization pipeline; no download announced"
         }
       ]
     },
@@ -2566,14 +2578,14 @@
       ]
     },
     "2610.36598": {
-      "verified": "2026-11-05",
+      "verified": "2026-11-28",
       "status": "unknown",
       "hardwareStatus": "Hardware release marked coming soon",
       "softwareStatus": "Placeholder repository; code coming soon",
       "hardwareLicense": null,
       "softwareLicense": null,
       "notes": [
-        "Project buttons still mark code, hardware and dataset coming soon; the GitHub tree contains only README and an image as of 2026-11-05.",
+        "Project buttons still mark code, hardware and dataset coming soon. The repository release tracker also marks code and data pending.",
         "UMI-Loc-Bench-v1 evaluates 90 demonstrations across nine tasks; its data download is not yet verified."
       ],
       "evidence": [
@@ -3041,14 +3053,15 @@
       ]
     },
     "2611.07229": {
-      "verified": "2026-11-22",
+      "verified": "2026-11-28",
       "status": "partial",
       "softwareStatus": "Apache-2.0 training and inference source; separate RoboTwin-UMI benchmark implementation",
       "modelStatus": "Pretrain checkpoint shard accessible by HTTP range (206); separate RoboTwin-UMI checkpoint files are listed.",
       "softwareLicense": "Apache-2.0; external pretrained components have separate terms",
       "notes": [
         "605 h is the paper-reported UMI pretraining corpus; public release of the complete corpus is not established. Declared model license concerns published model files; separately retrieved backbones retain their terms.",
-        "The GenRobot DAS rig rectifies the middle/right camera pair, estimates disparity using Fast FoundationStereo, converts it with calibrated stereo geometry, and maps the depth back into the native fisheye frame."
+        "The GenRobot DAS rig rectifies the middle/right camera pair, estimates disparity using Fast FoundationStereo, converts it with calibrated stereo geometry, and maps the depth back into the native fisheye frame.",
+        "The separate RoboTwin-UMI training dataset publishes Parquet/video artifacts and contains 50 demonstrations for each of the 20 simulation tasks."
       ],
       "evidence": [
         {
@@ -3070,6 +3083,10 @@
         {
           "url": "https://arxiv.org/html/2611.07229v1#S3.F3",
           "section": "Figure 3 and section 3.1: calibrated stereo depth and fisheye reprojection"
+        },
+        {
+          "url": "https://huggingface.co/datasets/zeyuan0611/RoboTwin-UMI-data",
+          "section": "Public simulation demonstration shards"
         }
       ]
     },
@@ -3438,6 +3455,142 @@
         {
           "url": "https://huggingface.co/ahad-j/nat-tokenizer-h32-l4-c6400",
           "section": "Public MIT tokenizer weights"
+        }
+      ]
+    },
+    "2611.32353": {
+      "verified": "2026-11-28",
+      "status": "unknown",
+      "hardwareStatus": "Not applicable to this policy or benchmark",
+      "softwareStatus": "Code and model marked forthcoming",
+      "notes": [
+        "Project labels code and model coming soon; no public training dataset is linked.",
+        "The 1.2M pretraining trajectories are robot trajectories. UMI provides a separately adapted in-context demonstration source; the UMI adapter uses 200 paired examples."
+      ],
+      "evidence": [
+        {
+          "url": "https://any2act.github.io/",
+          "section": "Current code/model release buttons"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.32353v1#A5.SS4",
+          "section": "UMI capture, executor-camera alignment, and action-space mapping"
+        }
+      ]
+    },
+    "2611.32260": {
+      "verified": "2026-11-28",
+      "status": "unknown",
+      "hardwareStatus": "Not applicable to this policy or benchmark",
+      "softwareStatus": "Code and dataset marked forthcoming",
+      "notes": [
+        "The author repository currently contains only a README. The project marks both code and dataset coming soon.",
+        "The VLA is trained from egocentric RGB with reconstructed geometric supervision; a separate RGB-D object-pose component and the frozen Torso-UMI-3 controller are used on robot."
+      ],
+      "evidence": [
+        {
+          "url": "https://egoloaf.github.io/",
+          "section": "Release status and real-robot videos"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.32260v1#S9.SS2",
+          "section": "Hardware, RGB-D feedback, and Torso-UMI controller"
+        }
+      ]
+    },
+    "2611.32101": {
+      "verified": "2026-11-28",
+      "status": "unknown",
+      "hardwareStatus": "Capture gloves described in paper; hardware source not verified",
+      "softwareStatus": "Code, data, and weights not verified",
+      "notes": [
+        "Wearable gloves and an RGB-D camera supply paired human demonstrations. Tactile supervision contributes to human hand–object reconstruction and the training rewards and privileged critic. The robot actor does not require tactile input."
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2611.32101v1#S3",
+          "section": "Capture, reconstruction, and policy learning"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.32101v1#S3.SS3",
+          "section": "Actor and critic observations"
+        }
+      ]
+    },
+    "2611.33158": {
+      "verified": "2026-11-28",
+      "status": "partial",
+      "hardwareStatus": "Not applicable to this policy or benchmark",
+      "softwareStatus": "Public policy and evaluation implementation",
+      "notes": [
+        "The official repository publishes scripts and source, and its linked model card lists a public policy checkpoint.",
+        "The published UMI baseline is a controlled comparison. Its all-views variant is trained on the same simulation data as OmniAct, and the authors separately compare transfer to Franka and OpenYAM."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/worldio/omniact",
+          "section": "Source and evaluation pipeline"
+        },
+        {
+          "url": "https://huggingface.co/xiangfan00/omniact",
+          "section": "Public checkpoint"
+        },
+        {
+          "url": "https://omniact.github.io/",
+          "section": "Simulation and robot evaluation tables"
+        }
+      ]
+    },
+    "2611.04870": {
+      "verified": "2026-11-28",
+      "status": "partial",
+      "hardwareStatus": "Not applicable to this policy or benchmark",
+      "softwareStatus": "Public training and inference implementation",
+      "notes": [
+        "The Hugging Face card lists the base and G2 post-training checkpoints. The original Stanford UMI adaptation is shown in v2; its own checkpoint is not listed.",
+        "Published training configs name HiFi-UMI-2K and the Hy-Embodied source. The paper reports additional retained examples and a wider corpus than the public downloads."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/QyroTech/PrimeSim",
+          "section": "Inference, training and corpus documentation"
+        },
+        {
+          "url": "https://huggingface.co/qiyuan-robot/PrimeSim",
+          "section": "Public base and G2 checkpoint files"
+        },
+        {
+          "url": "https://qyrotech.github.io/PrimeSim-website/#panel-umi",
+          "section": "Original Stanford UMI gripper adaptation rollout"
+        }
+      ],
+      "softwareLicense": "Apache-2.0"
+    },
+    "2611.12870": {
+      "verified": "2026-11-28",
+      "status": "partial",
+      "hardwareStatus": "Not applicable to this policy or benchmark",
+      "softwareStatus": "Public multisource training, conversion, and benchmark evaluation code",
+      "notes": [
+        "The author model repository exposes separate pretraining and RoboTwin post-training checkpoint shards.",
+        "RoboTwin post-training data and public pretraining shards are available. The remaining UMI pretraining subset is pending publisher release."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/shaaaaron/SWAM",
+          "section": "Training and evaluation routines"
+        },
+        {
+          "url": "https://huggingface.co/FreDERicia/SWAM",
+          "section": "Base and RoboTwin model files"
+        },
+        {
+          "url": "https://huggingface.co/datasets/FreDERicia/SWAM-Pretrain",
+          "section": "Published subset and UMI release status"
+        },
+        {
+          "url": "https://huggingface.co/datasets/FreDERicia/SWAM-Posttrain",
+          "section": "RoboTwin post-training data"
         }
       ]
     }
