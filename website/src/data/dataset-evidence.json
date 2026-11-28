@@ -4475,10 +4475,10 @@
     "resource-695b3d5765": {
       "id": "resource-695b3d5765",
       "name": "TacVerse / TacVerse-OXT",
-      "verified": "2026-11-21",
+      "verified": "2026-11-28",
       "datasetUrl": "https://huggingface.co/datasets/TacVerse/TacVerse",
       "access": "Public samples + gated original",
-      "accessNote": "Original LeRobot full release requires accepting the access terms. Public sample repos retain both head eyes; the separate public OXT Zarr conversion retains only the right head eye.",
+      "accessNote": "Full original LeRobot release requires approval. Named public original samples keep both head-eye RGB videos. The separate public OXT Zarr conversion keeps the right eye.",
       "license": "CC BY-SA 4.0",
       "formats": [
         "LeRobot v3",
@@ -4505,15 +4505,15 @@
         "scope": "Original LeRobot release reported by Xense"
       },
       "publicScale": {
-        "episodes": 72886,
-        "tasks": 177,
-        "hours": 1451.1,
-        "scope": "Public OXT derivative with wrist-only data and one head view for its head-camera subset"
+        "episodes": 66280,
+        "tasks": 171,
+        "hours": 1281.3,
+        "scope": "Current public OXT derivative across wrist-only and right-head-eye subsets"
       },
       "scopeNotes": [
         "The Xense documentation lists 17,690 original demonstrations across 122 tasks, approximately 370 hours.",
-        "The public OXT repo declares 72,886 trajectories, 1,451.1 hours and 177 tasks in its own input universe. These totals include the wrist-only collection and the derived data should not be added to the original volume.",
-        "OXT drops the left head image. Its 22 head-view task folders have one head RGB stream each. The named original LeRobot sample trees were checked for both MP4 directories. Stereo calibration or depth labels are not independently verified for these samples."
+        "The current OXT data card lists 66,280 trajectories, 1,281.3 hours and 171 tasks in the derivative’s own scope. Do not sum the two totals.",
+        "The original 10-episode pouring sample declares both head-eye RGB videos and four visuotactile streams. The OXT card deliberately keeps only the right head-eye RGB stream for its head-view grouping. Neither source establishes a metric-depth stream."
       ],
       "sources": [
         {
@@ -4543,8 +4543,13 @@
         },
         {
           "url": "https://huggingface.co/datasets/Vertax/TacVerse-OXT#source",
-          "supports": "OXT public right-eye-only export and aggregate scope",
-          "checked": "2026-11-21"
+          "supports": "Current OXT subset breakdown, aggregate scope and right-eye conversion",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://huggingface.co/datasets/TacVerse/xtac-umi-g1-uncap-a-bottle-and-pour-water/blob/main/meta/info.json",
+          "supports": "Pouring sample: paired head RGB, four tactile video streams and actual depth flags",
+          "checked": "2026-11-28"
         }
       ],
       "unknownFields": [
@@ -4788,6 +4793,169 @@
         "https://huggingface.co/datasets/xiangxin0923/realworld_task_umi_plus"
       ],
       "paperDateProvenance": "arXiv v1 submission date; data repositories were created separately."
+    },
+    "2311.16098": {
+      "id": "2311.16098",
+      "name": "Homes of New York (HoNY)",
+      "verified": "2026-11-28",
+      "datasetUrl": "https://dobb-e.com/#dataset",
+      "access": "Public author downloads",
+      "accessNote": "The authors provide a small RGB + action archive and a separate RGB-D + action release.",
+      "license": null,
+      "formats": [
+        "RGB-D videos",
+        "Action annotations"
+      ],
+      "fps": 30,
+      "observations": [
+        "RGB",
+        "LiDAR depth",
+        "ARKit pose",
+        "Gripper aperture"
+      ],
+      "action": "Relative 6-DoF gripper trajectory plus normalized aperture",
+      "embodiments": [
+        "Handheld Stick"
+      ],
+      "reportedScale": {
+        "episodes": 5620,
+        "hours": 13,
+        "environments": 216,
+        "scope": "Author-reported full corpus across 22 homes"
+      },
+      "publicScale": null,
+      "scopeNotes": [
+        "The author project reports approximately 1.5 million frames. The downstream policy uses RGB-D at deployment."
+      ],
+      "sources": [
+        {
+          "url": "https://dobb-e.com/#dataset",
+          "supports": "Published split links and dataset scale",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://arxiv.org/html/2311.16098",
+          "supports": "Policy inputs, collection and deployment",
+          "checked": "2026-11-28"
+        }
+      ],
+      "unknownFields": [
+        "Standalone dataset license"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "2601.09988": {
+      "id": "2601.09988",
+      "name": "UMI-FT Demonstrations",
+      "verified": "2026-11-28",
+      "datasetUrl": "https://huggingface.co/datasets/real-stanford/UMI-FT",
+      "access": "Public download",
+      "accessNote": "Author card provides both raw recordings and processed replay buffers. Read listed archive sizes before downloading.",
+      "license": "MIT",
+      "formats": [
+        "MP4",
+        "RAW depth",
+        "JSON",
+        "CSV",
+        "Zarr ZIP"
+      ],
+      "fps": null,
+      "observations": [
+        "Main RGB and ultrawide RGB",
+        "iPhone LiDAR depth and confidence",
+        "ARKit pose, timestamps and intrinsics",
+        "Left and right finger six-axis CoinFT"
+      ],
+      "action": "Gripper trajectory and synchronized finger wrenches",
+      "embodiments": [
+        "Handheld UMI-FT"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "scope": "15,901 files and 218.1 GB reported by the public author release manifest"
+      },
+      "scopeNotes": [
+        "Session CSVs represent finger wrenches. The visual depth stream is recorded by the iPhone."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/UMI-FT",
+          "supports": "Author release manifest, license and filenames",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://github.com/real-stanford/UMI-FT",
+          "supports": "Replay schema and collection workflow",
+          "checked": "2026-11-28"
+        }
+      ],
+      "unknownFields": [
+        "Total valid episodes across all sessions"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "2512.04884": {
+      "id": "2512.04884",
+      "name": "Hoi! Cross-View Articulated Manipulation",
+      "verified": "2026-11-28",
+      "datasetUrl": "https://doi.org/10.60507/FK2/QODWTV",
+      "access": "Public download",
+      "accessNote": "The Bonn repository supplies public data. Select a recording type and stream in the author project download interface.",
+      "license": "CC BY 4.0",
+      "formats": [
+        "Stream archives",
+        "RGB-D video",
+        "Pose and wrench logs"
+      ],
+      "fps": null,
+      "observations": [
+        "Aria and exocentric iPhone RGB-D in documented scenarios",
+        "UMI subset: wrist GoPro RGB",
+        "Hoi gripper subset: wrist ZED RGB-D, DIGIT tactile and six-axis wrench"
+      ],
+      "action": "Hand or gripper motion and articulated-object interactions; streams depend on the recording rig",
+      "embodiments": [
+        "Original UMI gripper",
+        "Instrumented Hoi! gripper",
+        "Human hand",
+        "Robot collection"
+      ],
+      "reportedScale": {
+        "episodes": 3048,
+        "environments": 38,
+        "objects": 381,
+        "scope": "Paper and author project report the combined corpus"
+      },
+      "publicScale": null,
+      "scopeNotes": [
+        "The original UMI wrist stream and the instrumented Hoi gripper streams are separate recordings. File count includes metadata and must not be read as interaction count."
+      ],
+      "sources": [
+        {
+          "url": "https://hoi-dataset.ethz.ch/#dataset",
+          "supports": "Published capture dimensions and corpus scale",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://hoi-dataset.ethz.ch/static/data/manifest.json",
+          "supports": "Public module and archive inventory",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://doi.org/10.60507/FK2/QODWTV",
+          "supports": "Bonn dataset deposit and license",
+          "checked": "2026-11-28"
+        },
+        {
+          "url": "https://github.com/timengelbracht/hoi-dataset-tools",
+          "supports": "Recording and stream registration implementation",
+          "checked": "2026-11-28"
+        }
+      ],
+      "unknownFields": [
+        "Per-embodiment held-out archive counts"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
     }
   }
 }

@@ -2249,7 +2249,7 @@
     "2512.04884": {
       "id": "2512.04884",
       "name": "Hoi!",
-      "verified": "2026-10-16",
+      "verified": "2026-11-28",
       "form": "Motorized handheld gripper-on-a-stick, wrist sensors and a battery-powered Jetson backpack",
       "poseTracking": "Project Aria SLAM/MPS trajectories and calibrated device extrinsics",
       "vision": "ZED Mini stereo RGB-D wrist view; Aria egocentric view; synchronized static iPhone RGB/LiDAR views in the dataset",
@@ -2264,7 +2264,7 @@
         "note": "SensONE measures interaction wrench at wrist. Handle load cell modulates gripping force; these are different measurements."
       },
       "actionSpace": "Human gripper pose and load-cell-regulated grasping force; dataset also records interaction wrench and tactile signals",
-      "hardwareAvailability": "Paper describes an open-source custom gripper design; downloadable CAD/BOM release was not independently verified in this audit.",
+      "hardwareAvailability": "Official Onshape CAD for the Hoi gripper and UMI fingertips. BOM and full assembly guide remain on the roadmap.",
       "cost": null,
       "mass": null,
       "evidence": [
@@ -2272,6 +2272,11 @@
           "url": "https://arxiv.org/html/2512.04884",
           "section": "3 Data Collection; Supplementary B; Figures 3 and 9",
           "note": "The custom collector has two opposing GelSight DIGIT sensors, Dynamixel XM430-W350-T actuation, Bota SensONE six-axis F/T, a calibrated handle load cell, ZED Mini and Project Aria. Battery Jetson Orin Nano backpack enables portable recording. Aria MPS estimates trajectories for posing attached sensors."
+        },
+        {
+          "url": "https://hoi-dataset.ethz.ch/#gripper",
+          "section": "The Hoi gripper and the separate UMI fingertip files",
+          "note": "The official project links Onshape CAD for each."
         }
       ],
       "corrections": [

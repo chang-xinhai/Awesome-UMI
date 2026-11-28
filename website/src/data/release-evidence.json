@@ -174,19 +174,24 @@
       ]
     },
     "2601.09988": {
-      "verified": "2026-10-16",
+      "verified": "2026-11-28",
       "status": "partial",
       "hardwareStatus": "Public hardware build guide",
       "softwareStatus": "Open source",
       "hardwareLicense": null,
       "softwareLicense": "MIT",
       "notes": [
-        "Code and build instructions are released; standalone rights for externally linked hardware source files are not independently verified."
+        "Code and build instructions are released; standalone rights for externally linked hardware source files are not independently verified.",
+        "The official MIT dataset card publishes RGB, LiDAR, CoinFT and processed Zarr recordings. Hardware source files linked from external projects have separate rights."
       ],
       "evidence": [
         {
           "url": "https://github.com/real-stanford/UMI-FT",
           "section": "Current source tree / repository license"
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/UMI-FT",
+          "section": "Public author release card and MIT license"
         }
       ]
     },
@@ -1681,19 +1686,28 @@
       ]
     },
     "2512.04884": {
-      "verified": "2026-10-19",
+      "verified": "2026-11-28",
       "status": "partial",
-      "hardwareStatus": "BOM / assembly guide remains on the roadmap",
+      "hardwareStatus": "Public Onshape CAD; build guide remains on the roadmap",
       "softwareStatus": "Public recording and processing research code",
       "hardwareLicense": null,
       "softwareLicense": null,
       "notes": [
-        "Author repository contains the recording rig and dataset processing pipeline. A root software license was not found in inspected repository metadata; do not mark as licensed open source. Evaluation cleanup and portable configuration remain in progress."
+        "Author repository contains the recording rig and dataset processing pipeline. A root software license was not found in inspected repository metadata; do not mark as licensed open source. Evaluation cleanup and portable configuration remain in progress.",
+        "Bonn publishes dataset files under CC BY 4.0. The author project links distinct CAD for the Hoi gripper and UMI fingertips."
       ],
       "evidence": [
         {
           "url": "https://github.com/timengelbracht/hoi-dataset-tools",
           "section": "README status, TODO and current root tree"
+        },
+        {
+          "url": "https://doi.org/10.60507/FK2/QODWTV",
+          "section": "Dataverse deposit and CC BY 4.0"
+        },
+        {
+          "url": "https://cad.onshape.com/documents/dc91a5a5cfe581b27b9c6529/w/63ef07cd39ef2d867c32db1c/e/ede9e087bd1c9f0df0677e18",
+          "section": "Official Onshape CAD linked by the author project"
         }
       ]
     },
@@ -3591,6 +3605,90 @@
         {
           "url": "https://huggingface.co/datasets/FreDERicia/SWAM-Posttrain",
           "section": "RoboTwin post-training data"
+        }
+      ]
+    },
+    "2311.16098": {
+      "verified": "2026-11-28",
+      "status": "partial",
+      "hardwareStatus": "Public Stick CAD and build instructions",
+      "softwareStatus": "Public MIT code and models",
+      "hardwareLicense": null,
+      "softwareLicense": "MIT",
+      "notes": [
+        "The project publishes separately downloadable RGB and RGB-D archives. Standalone data and CAD licensing were not independently confirmed."
+      ],
+      "evidence": [
+        {
+          "url": "https://dobb-e.com/#hardware",
+          "section": "Hardware specifications and downloads"
+        },
+        {
+          "url": "https://github.com/notmahi/dobb-e",
+          "section": "Repository and MIT software license"
+        },
+        {
+          "url": "https://dobb-e.com/#dataset",
+          "section": "Separate RGB and RGB-D releases"
+        }
+      ]
+    },
+    "2507.09160": {
+      "verified": "2026-11-28",
+      "status": "unknown",
+      "hardwareStatus": "Author figure and paper describe the collection rig",
+      "softwareStatus": "Project code, model and dataset marked coming soon",
+      "hardwareLicense": null,
+      "softwareLicense": null,
+      "notes": [
+        "The modified handheld UMI supplies synchronized GoPro and dual tactile demonstrations. Robot execution explicitly consumes tactile inputs."
+      ],
+      "evidence": [
+        {
+          "url": "https://jialeihuang.github.io/tactileVLA.github.io/",
+          "section": "Data collection, methodology and release placeholders"
+        }
+      ]
+    },
+    "2603.02139": {
+      "verified": "2026-11-28",
+      "status": "unknown",
+      "hardwareStatus": "Physical and simulation configurations documented",
+      "softwareStatus": "Paper and project only",
+      "hardwareLicense": null,
+      "softwareLicense": null,
+      "notes": [
+        "The study uses UMI's default relative-action representation. Reported fisheye comparisons use wrist images."
+      ],
+      "evidence": [
+        {
+          "url": "https://robo-fisheye.github.io/",
+          "section": "Camera and scene ablations"
+        },
+        {
+          "url": "https://arxiv.org/html/2603.02139v1",
+          "section": "Experimental setup and UMI action representation"
+        }
+      ]
+    },
+    "resource-72af5df293": {
+      "verified": "2026-11-28",
+      "status": "partial",
+      "hardwareStatus": "Simulated Galaxea R1 Pro and floating-hand setups",
+      "softwareStatus": "Public checkpoint and result archive; benchmark runner private",
+      "hardwareLicense": null,
+      "softwareLicense": null,
+      "notes": [
+        "Isaac Lab closed-loop evaluation separates whole-body control and ideal floating-hand diagnostics. Result archive has no declared license; the published Cosmos checkpoint has its separate OpenMDW 1.1 license."
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/Nirvana-AI/umi-toss-benchmark-v2-results",
+          "section": "Public video and trace archive and runner access"
+        },
+        {
+          "url": "https://huggingface.co/Nirvana-AI/umi-toss-cosmos3-nano-full-sft",
+          "section": "Checkpoint files, license, execution and scoring"
         }
       ]
     }
