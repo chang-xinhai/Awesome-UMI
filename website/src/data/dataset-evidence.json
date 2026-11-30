@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verified": "2026-10-26",
+  "verified": "2026-11-30",
   "scope": "Source-backed dataset attributes. Unknown fields are null. Reported and released scale retain their separate sources.",
   "records": {
     "2606.10244": {
@@ -685,10 +685,10 @@
     "2505.21864": {
       "id": "2505.21864",
       "name": "DexUMI",
-      "verified": "2026-10-19",
+      "verified": "2026-11-30",
       "datasetUrl": "https://real.stanford.edu/dexumi/dataset/",
       "access": "Public download",
-      "accessNote": "Direct author-hosted ZIP URLs are listed for all five task-hand configurations.",
+      "accessNote": "The original task archives and the public Stanford Hugging Face mirror provide all five task-hand configurations.",
       "license": "MIT",
       "formats": [
         "Zarr ZIP"
@@ -727,6 +727,11 @@
           "supports": "Task semantics and Inspire/XHand platform mapping",
           "checked": "2026-10-16",
           "published": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/DexUMI",
+          "supports": "Stanford mirror and file inventory for all five task-hand ZIP archives",
+          "checked": "2026-11-30"
         }
       ],
       "taskBreakdown": [
@@ -4954,6 +4959,114 @@
       ],
       "unknownFields": [
         "Per-embodiment held-out archive counts"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-611761e6f5": {
+      "id": "resource-611761e6f5",
+      "name": "GenRobot Handheld Gripper Demonstrations",
+      "verified": "2026-11-30",
+      "datasetUrl": "https://huggingface.co/datasets/real-stanford/genrobot_data",
+      "access": "Public files",
+      "accessNote": "Four task directories with episode metadata, data shards and synchronized video.",
+      "license": "MIT",
+      "formats": [
+        "LeRobot v3.0",
+        "Parquet",
+        "AV1 MP4"
+      ],
+      "fps": 30,
+      "observations": [
+        "Main RGB views",
+        "Matched stereo RGB pair on three task configurations",
+        "Camera trajectory",
+        "Gripper width"
+      ],
+      "action": "Camera trajectory (xyz + wxyz quaternion) and gripper width in metres",
+      "embodiments": [
+        "Handheld gripper"
+      ],
+      "reportedScale": {},
+      "publicScale": {
+        "episodes": 12447,
+        "tasks": 4
+      },
+      "scopeNotes": [
+        "Cup in box (5,538), jacket folding (1,484), sewing kit assembly (4,317), and sewing kit assembly correction (1,108).",
+        "Jacket folding uses two main RGB cameras. The other three configurations retain a main RGB view and the left and right stereo views.",
+        "The data card documents RGB video and camera trajectories; measured depth, disparity and tactile fields are unlisted."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/genrobot_data",
+          "supports": "Official dataset card with episode counts, features, video configuration, and license",
+          "checked": "2026-11-30"
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/genrobot_data/tree/main",
+          "supports": "Public task, episode and video indexes",
+          "checked": "2026-11-30"
+        }
+      ],
+      "unknownFields": [
+        "Depth/disparity labels",
+        "Tactile fields"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "2606.30988": {
+      "id": "2606.30988",
+      "name": "MuSe UMI-FT Demonstrations",
+      "verified": "2026-11-30",
+      "datasetUrl": "https://huggingface.co/datasets/real-stanford/multisensory_wm",
+      "access": "Public download",
+      "accessNote": "The author release includes raw session files and three processed Zarr stores.",
+      "license": "MIT",
+      "formats": [
+        "MP4",
+        "RAW depth",
+        "CSV",
+        "JSON",
+        "Zarr"
+      ],
+      "fps": null,
+      "observations": [
+        "Main RGB and ultrawide RGB",
+        "iPhone LiDAR depth and confidence",
+        "ARKit camera pose and intrinsics",
+        "Left and right six-axis CoinFT"
+      ],
+      "action": "Gripper trajectory and synchronized finger wrenches",
+      "embodiments": [
+        "Handheld UMI-FT"
+      ],
+      "reportedScale": {
+        "episodes": 1271,
+        "tasks": 21,
+        "scope": "Vision-only backbone pretraining in the paper"
+      },
+      "publicScale": {
+        "scope": "Raw sessions and three processed Zarr stores"
+      },
+      "scopeNotes": [
+        "The recording release contains depth, confidence and ultrawide RGB. MuSe uses vision-action pretraining followed by force-aware adaptation.",
+        "The paper reports 1,271 episodes across 21 pretraining tasks. The author file manifest lists raw and processed files without an episode total for the entire release."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/multisensory_wm",
+          "supports": "Author release manifest, sensor streams, processed file inventory, and license",
+          "checked": "2026-11-30"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.30988",
+          "supports": "Training/finetuning split, sensor platform and reported pretraining episode count",
+          "checked": "2026-11-30"
+        }
+      ],
+      "unknownFields": [
+        "Episode total across all released sessions",
+        "Single rate shared by all streams"
       ],
       "evidenceLevel": "Official paper, data card, or public release manifest"
     }

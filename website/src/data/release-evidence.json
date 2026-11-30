@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-10-26",
+  "reviewed": "2026-11-30",
   "criteria": {
     "open": "Verified hardware source with reuse rights plus licensed executable software.",
     "partial": "Some reusable artifacts exist, but hardware/software is incomplete, externally licensed or noncommercial / unspecified.",
@@ -47,7 +47,7 @@
       ]
     },
     "2505.21864": {
-      "verified": "2026-10-16",
+      "verified": "2026-11-30",
       "status": "partial",
       "hardwareStatus": "Public CAD / PCB files",
       "softwareStatus": "Open source",
@@ -64,6 +64,10 @@
         {
           "url": "https://dex-umi.github.io/tutorial/hardware.html",
           "section": "CAD / PCB / 3MF downloads"
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/DexUMI",
+          "section": "Stanford Hugging Face mirror of all five task archives"
         }
       ]
     },
@@ -2676,7 +2680,7 @@
       ]
     },
     "2509.19047": {
-      "verified": "2026-10-30",
+      "verified": "2026-11-30",
       "status": "partial",
       "hardwareStatus": "Research prototype; CAD release not verified",
       "softwareStatus": "Public implementation; license not verified",
@@ -2684,7 +2688,7 @@
       "softwareLicense": null,
       "notes": [
         "The author repository contains data capture, calibration, processing, training and evaluation sources; no root LICENSE was found.",
-        "The community page links individual task archives; a Google Drive landing page returned HTTP 200, without establishing bulk-download or complete release availability."
+        "Stanford hosts a public mirror of the six task archives and labels the mirror MIT. The original download remains linked."
       ],
       "evidence": [
         {
@@ -2694,6 +2698,10 @@
         {
           "url": "https://umi-data.github.io/",
           "section": "Six UMI-compatible task archives"
+        },
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/manipforce",
+          "section": "Six task archives mirrored by Stanford and listed in the dataset file index"
         }
       ]
     },
@@ -2887,14 +2895,15 @@
       ]
     },
     "2610.39385": {
-      "verified": "2026-11-05",
+      "verified": "2026-11-30",
       "status": "partial",
       "hardwareStatus": "Guide and linked build files; access not independently verified",
       "softwareStatus": "Public code; license not independently verified",
       "hardwareLicense": null,
       "softwareLicense": null,
       "notes": [
-        "The official hardware guide links STEP/STL files in Google Drive; file access and license have not been independently verified. The software repository contains processing code, with no LICENSE file found."
+        "The official hardware guide links STEP/STL files in Google Drive; file access and license have not been independently verified. The software repository contains processing code, with no LICENSE file found.",
+        "The author project also links a separate real-time teleoperation repository with a server, client, and robot-model assets."
       ],
       "evidence": [
         {
@@ -2904,6 +2913,10 @@
         {
           "url": "https://umi-live.github.io/hardware.html",
           "section": "Hardware guide and linked build files"
+        },
+        {
+          "url": "https://github.com/AfterQuery-Research/umi-teleop",
+          "section": "Companion teleoperation implementation linked from the project"
         }
       ]
     },
@@ -2989,19 +3002,23 @@
       ]
     },
     "resource-950ad8d7f7": {
-      "verified": "2026-11-11",
+      "verified": "2026-11-30",
       "status": "unknown",
       "hardwareStatus": "Separate GEAR UMI and DexUMI designs available",
       "softwareStatus": "GR00T 2 model code scheduled for December; weights unverified",
       "hardwareLicense": null,
       "softwareLicense": null,
       "notes": [
-        "The published data-collection hardware repository is not the GR00T 2 model implementation. 10,184 hours of handheld UMI is reported training mixture, not a verified public UMI dataset."
+        "NVIDIA reports 10,184 handheld UMI hours across 2,897 tasks in the training mixture. The linked 100,000-hour Human-1M subset is egocentric human video. The UMI dataset release is unverified."
       ],
       "evidence": [
         {
           "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
           "section": "Official project and release status"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+          "section": "Separate egocentric video release"
         }
       ]
     },
@@ -3689,6 +3706,76 @@
         {
           "url": "https://huggingface.co/Nirvana-AI/umi-toss-cosmos3-nano-full-sft",
           "section": "Checkpoint files, license, execution and scoring"
+        }
+      ]
+    },
+    "2611.35507": {
+      "verified": "2026-11-30",
+      "status": "unknown",
+      "hardwareStatus": "Handheld research interface demonstrated",
+      "softwareStatus": "Public implementation and checkpoints unverified",
+      "notes": [
+        "The project publishes demonstrations and system details. Its GitHub repository is the project website.",
+        "Across five dual-arm tasks, the paper reports 28.6% mean relative final task progress improvement over conventional UMI at a matched number of episodes."
+      ],
+      "evidence": [
+        {
+          "url": "https://qyrotech.github.io/steerumi-website/",
+          "section": "Author demonstrations and current release links"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.35507v1",
+          "section": "Distributed data acquisition in Section 3 and matched-episode comparisons in Section 4"
+        }
+      ]
+    },
+    "2611.37034": {
+      "verified": "2026-11-30",
+      "status": "unknown",
+      "hardwareStatus": "Evaluated on an Xense XTac UMI G1 leader–follower setup",
+      "softwareStatus": "Public implementation, data and weights unverified",
+      "notes": [
+        "In the four real-robot tasks, all compared policies use the same UMI demonstrations. The policy corrects action chunks with wrist RGB and fingertip tactile input."
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/pdf/2611.37034v1#page=8",
+          "section": "Section 4.4, real-robot platform and training split"
+        }
+      ]
+    },
+    "2606.30988": {
+      "verified": "2026-11-30",
+      "status": "partial",
+      "hardwareStatus": "Uses the published UMI-FT collector design",
+      "softwareStatus": "Policy code marked forthcoming",
+      "notes": [
+        "Author dataset files are public under MIT. The project-linked MuSe repository currently contains a README and no implementation."
+      ],
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/multisensory_wm",
+          "section": "MIT dataset with raw sessions and processed Zarr stores"
+        },
+        {
+          "url": "https://github.com/jadenvc/multisensory_wm",
+          "section": "README and current software release status"
+        },
+        {
+          "url": "https://github.com/real-stanford/UMI-FT",
+          "section": "Published UMI-FT build records"
+        }
+      ]
+    },
+    "resource-611761e6f5": {
+      "verified": "2026-11-30",
+      "status": "unknown",
+      "hardwareStatus": "Handheld gripper demonstrations; separate design release unverified",
+      "softwareStatus": "Data release",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/real-stanford/genrobot_data",
+          "section": "Author-hosted MIT dataset and file index"
         }
       ]
     }
