@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Primary-source audit of existing Awesome-UMI works. Unknown is distinct from none. Prices and mass require scope; paper-level statistics are not cross-paper rankings.",
-  "reviewed": "2026-10-26",
+  "reviewed": "2026-12-01",
   "works": {
     "2402.10329": {
       "id": "2402.10329",
@@ -1167,7 +1167,7 @@
     "resource-3515d52be0": {
       "id": "resource-3515d52be0",
       "name": "XTac-UMI G1",
-      "verified": "2026-11-21",
+      "verified": "2026-12-01",
       "form": "Handheld",
       "interfaceForms": [
         "Handheld"
@@ -1220,6 +1220,10 @@
         {
           "url": "https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/en/",
           "section": "Official current Backpack and Developer Kit recording modes"
+        },
+        {
+          "url": "https://github.com/XenseRobotics-AI/XTac-UMI-Description/releases/tag/v0.3.0",
+          "section": "Released visualization and simulation robot descriptions"
         }
       ],
       "display": {
@@ -1656,12 +1660,12 @@
     "resource-af05253706": {
       "id": "resource-af05253706",
       "name": "Grabette",
-      "verified": "2026-10-16",
+      "verified": "2026-12-01",
       "form": "Handheld",
       "interfaceForms": [
         "Handheld"
       ],
-      "poseTracking": "RGB-D SLAM; optional OAK-D inertial fusion",
+      "poseTracking": "RTAB-Map RGB-D SLAM; optional OAK-D IMU",
       "vision": "RPi fisheye + Gemini 305 or OAK-D SR",
       "observationSignals": [
         "Vision",
@@ -1689,11 +1693,15 @@
         {
           "url": "https://github.com/pollen-robotics/grabette/tree/develop/packages/grabette",
           "section": "Current Gemini305 default and optional OAK-D SR sensor configurations"
+        },
+        {
+          "url": "https://huggingface.co/blog/grabette#2-process-directly-in-your-browser",
+          "section": "Shared-clock acquisition and RTAB-Map processing"
         }
       ],
       "display": {
         "form": "Handheld",
-        "tracking": "RGB-D SLAM; optional OAK-D inertial fusion",
+        "tracking": "RTAB-Map RGB-D SLAM; optional OAK-D IMU",
         "vision": "RPi fisheye + Gemini 305 or OAK-D SR",
         "actions": "6-DoF pose + two finger-joint encoders"
       }
@@ -4881,12 +4889,12 @@
     "resource-5ed558ab6d": {
       "id": "resource-5ed558ab6d",
       "name": "EgoUMI",
-      "verified": "2026-11-20",
+      "verified": "2026-12-01",
       "form": "Handheld",
       "interfaceForms": [
         "Handheld"
       ],
-      "poseTracking": "Egocentric ArUco and masked DROID-SLAM",
+      "poseTracking": "Egocentric ArUco and masked DROID-SLAM scaled with Metric3D",
       "vision": "Head RGB and gripper RGB",
       "observationSignals": [
         "Vision"
@@ -4913,7 +4921,7 @@
       ],
       "display": {
         "form": "Handheld",
-        "tracking": "Egocentric ArUco and masked DROID-SLAM",
+        "tracking": "ArUco + masked DROID-SLAM with Metric3D scale",
         "vision": "Head RGB and gripper RGB",
         "actions": "Gripper TCP pose and jaw signal"
       }
@@ -5192,6 +5200,48 @@
         "tracking": "Meta Quest 3",
         "vision": "Wrist and third-person RGB",
         "actions": "6-DoF pose + aperture + force"
+      }
+    },
+    "resource-261258064f": {
+      "id": "resource-261258064f",
+      "name": "YAM-UMI",
+      "verified": "2026-12-01",
+      "form": "Wearable",
+      "interfaceForms": [
+        "Wearable"
+      ],
+      "poseTracking": "External RGB camera + printed fiducials",
+      "vision": "Fixed or head-mounted RGB; optional wrist fisheye",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "tactile": {
+        "status": "unknown",
+        "type": null
+      },
+      "forceTorque": {
+        "status": "unknown",
+        "type": null,
+        "note": "Force variant is pending."
+      },
+      "actionSpace": "Metric 6-DoF jaw pose and aperture estimate",
+      "hardwareAvailability": "Public MIT build files",
+      "evidence": [
+        {
+          "url": "https://github.com/YosubShin/yam-umi",
+          "section": "Signals, tracking and public hardware"
+        },
+        {
+          "url": "https://yosubshin.github.io/2026/08/yam-umi-gripper/",
+          "section": "Earlier wrist-camera gripper build"
+        }
+      ],
+      "display": {
+        "form": "Wearable",
+        "tracking": "External vision + fiducials",
+        "vision": "External RGB with optional wrist fisheye",
+        "actions": "6-DoF jaw pose and aperture"
       }
     }
   },

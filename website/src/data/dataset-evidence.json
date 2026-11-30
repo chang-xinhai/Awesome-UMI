@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verified": "2026-11-30",
+  "verified": "2026-12-01",
   "scope": "Source-backed dataset attributes. Unknown fields are null. Reported and released scale retain their separate sources.",
   "records": {
     "2606.10244": {
@@ -4902,7 +4902,7 @@
     "2512.04884": {
       "id": "2512.04884",
       "name": "Hoi! Cross-View Articulated Manipulation",
-      "verified": "2026-11-28",
+      "verified": "2026-12-01",
       "datasetUrl": "https://doi.org/10.60507/FK2/QODWTV",
       "access": "Public download",
       "accessNote": "The Bonn repository supplies public data. Select a recording type and stream in the author project download interface.",
@@ -4923,7 +4923,7 @@
         "Original UMI gripper",
         "Instrumented Hoi! gripper",
         "Human hand",
-        "Robot collection"
+        "Human hand with wrist-mounted camera"
       ],
       "reportedScale": {
         "episodes": 3048,
@@ -4933,7 +4933,8 @@
       },
       "publicScale": null,
       "scopeNotes": [
-        "The original UMI wrist stream and the instrumented Hoi gripper streams are separate recordings. File count includes metadata and must not be read as interaction count."
+        "The original UMI wrist stream and the instrumented Hoi gripper streams are separate recordings. File count includes metadata and must not be read as interaction count.",
+        "The release registers the original UMI monocular trajectory to the Leica reference scene through a GTSAM pose graph. The custom Hoi gripper uses distinct Aria and wrist sensing streams."
       ],
       "sources": [
         {
@@ -4955,6 +4956,11 @@
           "url": "https://github.com/timengelbracht/hoi-dataset-tools",
           "supports": "Recording and stream registration implementation",
           "checked": "2026-11-28"
+        },
+        {
+          "url": "https://github.com/timengelbracht/hoi-dataset-tools/blob/main/data_processing/README.md",
+          "supports": "Stream-specific odometry, image anchors and shared Leica reference frame",
+          "checked": "2026-12-01"
         }
       ],
       "unknownFields": [
@@ -5067,6 +5073,160 @@
       "unknownFields": [
         "Episode total across all released sessions",
         "Single rate shared by all streams"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-af05253706": {
+      "id": "resource-af05253706",
+      "name": "Grabette Cup Pickup",
+      "verified": "2026-12-01",
+      "datasetUrl": "https://huggingface.co/datasets/chouziel/dataset-cup-0107",
+      "access": "Public files",
+      "accessNote": "LeRobot sample release with indexed episodes and synchronized video.",
+      "license": "Apache-2.0",
+      "formats": [
+        "LeRobot v3.0",
+        "Parquet",
+        "MP4"
+      ],
+      "fps": 50,
+      "observations": [
+        "Single wrist RGB video (960×720)"
+      ],
+      "action": "3D position, rotation vector, proximal and distal finger positions",
+      "embodiments": [
+        "Grabette handheld gripper"
+      ],
+      "reportedScale": {
+        "episodes": 200,
+        "scope": "Approximate collection count in the Pollen Robotics article"
+      },
+      "publicScale": {
+        "episodes": 198,
+        "frames": 24323,
+        "tasks": 1
+      },
+      "scopeNotes": [
+        "The example release exports RGB and trajectory/joint labels. Raw RGB-D and IMU are inputs to collection/SLAM and are absent from this exported example."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/chouziel/dataset-cup-0107",
+          "supports": "Dataset card and released feature schema",
+          "checked": "2026-12-01"
+        },
+        {
+          "url": "https://huggingface.co/blog/grabette",
+          "supports": "RTAB-Map and OpenArm task setup",
+          "checked": "2026-12-01"
+        }
+      ],
+      "unknownFields": [],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-fc26427263": {
+      "id": "resource-fc26427263",
+      "name": "Wake UMI Gripper Sample",
+      "verified": "2026-12-01",
+      "datasetUrl": "https://huggingface.co/datasets/wake-inc/umi-gripper-sample",
+      "access": "Public sample",
+      "accessNote": "Public MP4 previews, JPEG posters and three original camera files remuxed without audio.",
+      "license": "Apache-2.0",
+      "formats": [
+        "MP4",
+        "GoPro MET telemetry",
+        "JSONL manifest"
+      ],
+      "fps": null,
+      "observations": [
+        "Synchronized head RGB and two wrist RGB views in the preview",
+        "Original camera files with accelerometer and gyroscope telemetry"
+      ],
+      "action": "Sample provides video and camera telemetry without released action labels",
+      "embodiments": [
+        "Paired handheld Wake UMI grippers"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "tasks": 1,
+        "scope": "One session excerpt, 30 seconds aligned across three views, plus each remuxed source recording"
+      },
+      "scopeNotes": [
+        "Preview is 30 fps. Source streams retain near-60 fps video and GoPro metadata; raw recordings need alignment.",
+        "Use the Apache-2.0 conditions for the public sample. The full collection is separately licensed."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/wake-inc/umi-gripper-sample",
+          "supports": "Sample scope, telemetry, license and file inventory",
+          "checked": "2026-12-01"
+        },
+        {
+          "url": "https://huggingface.co/datasets/wake-inc/umi-gripper-sample/tree/main",
+          "supports": "Public file tree",
+          "checked": "2026-12-01"
+        },
+        {
+          "url": "https://wake.inc/datasets/umi-gripper/",
+          "supports": "Official capture rig and synchronized preview",
+          "checked": "2026-12-01"
+        }
+      ],
+      "unknownFields": [
+        "Per-frame tool pose and gripper aperture labels are absent"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-aa0afdfb4c": {
+      "id": "resource-aa0afdfb4c",
+      "name": "UMI Newton Bimanual Manipulation",
+      "verified": "2026-12-01",
+      "datasetUrl": "https://huggingface.co/datasets/wangzizhuo/umi-newton-bimanual",
+      "access": "Public files",
+      "accessNote": "Version v1.0 indexes downloadable session files. The publisher requests contact for permission to reuse the recordings.",
+      "license": null,
+      "formats": [
+        "NPZ",
+        "JPEG",
+        "ZIP",
+        "JSON"
+      ],
+      "fps": null,
+      "observations": [
+        "Left and right wrist RGB frames",
+        "Hand poses",
+        "Two gripper angles per hand",
+        "Fingertip forces"
+      ],
+      "action": "Timestamped action targets and session-local force readings",
+      "embodiments": [
+        "Bimanual UMI interface"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "sessions": 926,
+        "windows": 447652,
+        "tasks": 3
+      },
+      "scopeNotes": [
+        "A window is one processed observation/action segment from a recording session. Frozen splits are assigned by collection group.",
+        "Paper separation recordings provide weak task labels at the recording level."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/wangzizhuo/umi-newton-bimanual",
+          "supports": "Publisher dataset card, release figures, windows per split, access and reuse terms",
+          "checked": "2026-12-01"
+        },
+        {
+          "url": "https://huggingface.co/datasets/wangzizhuo/umi-newton-bimanual/tree/v1.0/processed/v1",
+          "supports": "Published v1.0 session data, indexes and split statistics",
+          "checked": "2026-12-01"
+        }
+      ],
+      "unknownFields": [
+        "Data reuse license",
+        "A single shared sampling rate"
       ],
       "evidenceLevel": "Official paper, data card, or public release manifest"
     }

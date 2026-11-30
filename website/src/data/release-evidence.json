@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-30",
+  "reviewed": "2026-12-01",
   "criteria": {
     "open": "Verified hardware source with reuse rights plus licensed executable software.",
     "partial": "Some reusable artifacts exist, but hardware/software is incomplete, externally licensed or noncommercial / unspecified.",
@@ -538,7 +538,8 @@
         "The current firmware inventory includes EL05_1.0.5.0.4.bin plus master/slave gripper images, and the SDK ships model-aware motor OTA tools. Bundled motor firmware is a binary release, not firmware source; no RS00 motor image is shipped.",
         "The merged SDK source implements V2.10 calibration with image resolution for fisheye intrinsics. The official documentation lists 1.3.0 release candidate firmware support and 1.3.1 compatibility. The repository firmware inventory is separate.",
         "The Developer Kit has public collection code. The Backpack Kit uses a separate closed collector. Named public TacVerse LeRobot samples include both head-eye streams.",
-        "The manufacturer’s November 19 demonstration release contains 100 LeRobot v3 episodes with separate left and right head RGB, two wrist RGB and four optical tactile streams."
+        "The manufacturer’s November 19 demonstration release contains 100 LeRobot v3 episodes with separate left and right head RGB, two wrist RGB and four optical tactile streams.",
+        "The manufacturer publishes URDF/Xacro, MJCF, USD and meshes. The v0.3.0 model attaches the Pico puck mesh on the tracker link. Hardware shell and binary firmware terms are separate."
       ],
       "evidence": [
         {
@@ -576,10 +577,14 @@
         {
           "url": "https://huggingface.co/datasets/Xense/xtac-umi-g1-pick-place-261119/blob/main/meta/info.json",
           "section": "Publisher metadata: 100 episodes, 30 Hz and eight video features"
+        },
+        {
+          "url": "https://github.com/XenseRobotics-AI/XTac-UMI-Description/releases/tag/v0.3.0",
+          "section": "Actual public XTac-UMI-Description v0.3.0 release"
         }
       ],
       "commercial": true,
-      "verified": "2026-11-22"
+      "verified": "2026-12-01"
     },
     "resource-e07d628c06": {
       "status": "partial",
@@ -793,7 +798,8 @@
         "Current default Gemini 305 configuration has no IMU; OAK-D SR alternative provides 200 Hz IMU.",
         "Hardware image shows the OAK-D configuration.",
         "Repository includes Apache-2.0 source/URDF/meshes, assembly guidance, and links native CAD; third-party materials retain separate licenses.",
-        "The official project split its repository: grabette now holds device packages, grabette-slam contains the executable RGB-D SLAM / LeRobot conversion pipeline, and grabette-policy contains Diffusion Policy / pi0.5 training and OpenArm deployment sources. All three root licenses are Apache-2.0; external engine/model/dependency terms remain separate."
+        "The official project split its repository: grabette now holds device packages, grabette-slam contains the executable RGB-D SLAM / LeRobot conversion pipeline, and grabette-policy contains Diffusion Policy / pi0.5 training and OpenArm deployment sources. All three root licenses are Apache-2.0; external engine/model/dependency terms remain separate.",
+        "The public cup-pickup release contains 198 episodes. The linked diffusion checkpoint is an additional public artifact."
       ],
       "evidence": [
         {
@@ -819,10 +825,18 @@
         {
           "url": "https://github.com/pollen-robotics/grabette-policy",
           "section": "Actual policy / deployment source and Apache-2.0 LICENSE"
+        },
+        {
+          "url": "https://huggingface.co/datasets/chouziel/dataset-cup-0107",
+          "section": "Actual LeRobot dataset and Apache-2.0 metadata"
+        },
+        {
+          "url": "https://huggingface.co/SteveNguyen/pick_cup_0107_smooth-best/tree/main",
+          "section": "Actual diffusion policy checkpoint files"
         }
       ],
       "commercial": false,
-      "verified": "2026-10-26"
+      "verified": "2026-12-01"
     },
     "2410.07554": {
       "status": "partial",
@@ -1690,7 +1704,7 @@
       ]
     },
     "2512.04884": {
-      "verified": "2026-11-28",
+      "verified": "2026-12-01",
       "status": "partial",
       "hardwareStatus": "Public Onshape CAD; build guide remains on the roadmap",
       "softwareStatus": "Public recording and processing research code",
@@ -1698,7 +1712,8 @@
       "softwareLicense": null,
       "notes": [
         "Author repository contains the recording rig and dataset processing pipeline. A root software license was not found in inspected repository metadata; do not mark as licensed open source. Evaluation cleanup and portable configuration remain in progress.",
-        "Bonn publishes dataset files under CC BY 4.0. The author project links distinct CAD for the Hoi gripper and UMI fingertips."
+        "Bonn publishes dataset files under CC BY 4.0. The author project links distinct CAD for the Hoi gripper and UMI fingertips.",
+        "The GoPro UMI stream runs monocular ORB-SLAM3, then registers to the Leica world frame with image anchors and a GTSAM pose graph."
       ],
       "evidence": [
         {
@@ -1712,6 +1727,10 @@
         {
           "url": "https://cad.onshape.com/documents/dc91a5a5cfe581b27b9c6529/w/63ef07cd39ef2d867c32db1c/e/ede9e087bd1c9f0df0677e18",
           "section": "Official Onshape CAD linked by the author project"
+        },
+        {
+          "url": "https://github.com/timengelbracht/hoi-dataset-tools/blob/main/data_processing/README.md",
+          "section": "Current monocular ORB-SLAM3 and Leica registration workflow"
         }
       ]
     },
@@ -2596,7 +2615,7 @@
       ]
     },
     "2610.36598": {
-      "verified": "2026-11-28",
+      "verified": "2026-12-01",
       "status": "unknown",
       "hardwareStatus": "Hardware release marked coming soon",
       "softwareStatus": "Placeholder repository; code coming soon",
@@ -2604,7 +2623,8 @@
       "softwareLicense": null,
       "notes": [
         "Project buttons still mark code, hardware and dataset coming soon. The repository release tracker also marks code and data pending.",
-        "UMI-Loc-Bench-v1 evaluates 90 demonstrations across nine tasks; its data download is not yet verified."
+        "UMI-Loc-Bench-v1 evaluates 90 demonstrations across nine tasks; its data download is not yet verified.",
+        "UMI-Loc-Bench-v1 describes nine tasks and ground truth from a static ArUco cube. The paper compares stereo COLMAP and cuVSLAM with monocular or visual-inertial alternatives. The external tracking arrangement is benchmark instrumentation."
       ],
       "evidence": [
         {
@@ -2614,6 +2634,10 @@
         {
           "url": "https://github.com/adithyamurali/OpenJaws",
           "section": "Placeholder repository"
+        },
+        {
+          "url": "https://open-jaws.github.io/#benchmark",
+          "section": "TUM-format protocol, task scope, figures and release controls"
         }
       ]
     },
@@ -3164,14 +3188,15 @@
       ]
     },
     "resource-bd8b2c4db6": {
-      "verified": "2026-11-20",
+      "verified": "2026-12-01",
       "status": "open",
       "hardwareStatus": "Released printable hardware and CAD scripts",
       "softwareStatus": "Released calibration, estimation and optimization (Apache-2.0)",
       "hardwareLicense": "Apache-2.0",
       "softwareLicense": "Apache-2.0",
       "notes": [
-        "Build instructions cover an SO-101 arm, a matching handheld gripper and the camera calibration setup. Recording and motor drivers are left to the user."
+        "Build instructions cover an SO-101 arm, a matching handheld gripper and the camera calibration setup. Recording and motor drivers are left to the user.",
+        "ArUco observations recover handheld tool pose and jaw aperture before kinematics and trajectory optimization. The repository includes real replay footage and leaves capture and robot drivers to the integrator."
       ],
       "evidence": [
         {
@@ -3181,6 +3206,10 @@
         {
           "url": "https://github.com/CodCodingCode/so101-umi/tree/main/umi",
           "section": "Demo conversion and optimization implementation"
+        },
+        {
+          "url": "https://github.com/CodCodingCode/so101-umi/tree/main/umi",
+          "section": "Real-bench replay conversion, calibration and IK implementation"
         }
       ]
     },
@@ -3206,7 +3235,7 @@
       ]
     },
     "resource-5ed558ab6d": {
-      "verified": "2026-11-20",
+      "verified": "2026-12-01",
       "status": "partial",
       "hardwareStatus": "Released printable STEP and STL files",
       "softwareStatus": "Released capture and export code (MIT; upstream terms)",
@@ -3214,7 +3243,8 @@
       "softwareLicense": "MIT",
       "notes": [
         "Original pipeline source is MIT. The gripper adapts Stanford UMI hardware and the pipeline references separately licensed dependencies and SLAM models.",
-        "The real example uses nominal head intrinsics and a normalized jaw signal. Real metric tracking error and jaw aperture in millimeters are unverified."
+        "The real example uses nominal head intrinsics and a normalized jaw signal. Real metric tracking error and jaw aperture in millimeters are unverified.",
+        "Metric3D supplies scale for the masked head-camera DROID-SLAM trajectory. The published 5.0 mm median TCP result is a simulated reference comparison. The example real run lacks ground truth."
       ],
       "evidence": [
         {
@@ -3228,6 +3258,10 @@
         {
           "url": "https://github.com/ravikola02/egoumi/tree/main/collection",
           "section": "Capture and export implementation"
+        },
+        {
+          "url": "https://github.com/ravikola02/egoumi#whats-here",
+          "section": "AprilTag pipeline, masked camera trajectory, simulation and real capture scope"
         }
       ]
     },
@@ -3776,6 +3810,93 @@
         {
           "url": "https://huggingface.co/datasets/real-stanford/genrobot_data",
           "section": "Author-hosted MIT dataset and file index"
+        }
+      ]
+    },
+    "resource-261258064f": {
+      "verified": "2026-12-01",
+      "status": "open",
+      "hardwareStatus": "MIT printable STEP/STL and BOM; requires the indicated rails, fasteners and tags",
+      "softwareStatus": "Public pose reconstruction and calibration tools",
+      "hardwareLicense": "MIT",
+      "softwareLicense": "MIT",
+      "notes": [
+        "The base design copies the I2RT YAM linear gripper geometry and accepts the same tips. A fixed or head-worn external camera can recover pose and jaw opening from passive fiducials, with optional wrist RGB.",
+        "The author reports 7.7 mm median translation error and 1.7° median orientation error at the tool point on 30 teleoperated reference episodes; values refer to the repository’s marker-ball evaluation.",
+        "A spring-based grip-force variant is still pending. Refer to upstream terms for bundled third-party files."
+      ],
+      "evidence": [
+        {
+          "url": "https://yosubshin.github.io/2026/08/yam-umi-gripper/",
+          "section": "Author build publication and CAD release"
+        },
+        {
+          "url": "https://github.com/YosubShin/yam-umi/blob/main/pos-tracking/dynamic-accuracy.md",
+          "section": "Robot-reference dynamic test"
+        },
+        {
+          "url": "https://github.com/YosubShin/yam-umi/blob/main/LICENSE",
+          "section": "MIT license"
+        }
+      ]
+    },
+    "resource-b107712a11": {
+      "verified": "2026-12-01",
+      "status": "partial",
+      "hardwareStatus": "Uses existing bimanual grippers, a calibrated global camera, or Quest trackers",
+      "softwareStatus": "Public capture, conversion and replay code; reuse license unverified",
+      "notes": [
+        "Fixed-camera AprilTags and Quest are two acquisition paths. The SLAM path imports trajectories from a separately installed backend.",
+        "The converter requires externally calibrated transforms into a common world frame before synchronizing left and right tool-center-point poses."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/treading-the-void/umi-companion-capture",
+          "section": "Capture modes, source modules and real capture screenshots"
+        },
+        {
+          "url": "https://github.com/treading-the-void/umi-companion-capture/blob/master/docs/architecture.md",
+          "section": "Time alignment and coordinate conventions"
+        },
+        {
+          "url": "https://github.com/treading-the-void/umi-companion-capture/blob/master/docs/slam.md",
+          "section": "External localization interface and required transforms"
+        }
+      ]
+    },
+    "resource-22fcef75c0": {
+      "verified": "2026-12-01",
+      "status": "unknown",
+      "hardwareStatus": "UMI-style prototype and motion-capture training rig shown",
+      "softwareStatus": "Author technical note; implementation, weights and raw data unverified",
+      "notes": [
+        "A pose-only model learns a sequence-level bias and per-step offsets from motion-capture-supervised stereo-inertial trajectories.",
+        "The author reports roughly 4,000 motion-capture reference demonstrations and a 15% localization-error reduction on unseen tasks. These are case-study results."
+      ],
+      "evidence": [
+        {
+          "url": "https://dzhange.github.io/projects/umi-capture",
+          "section": "Author report, motion-capture setup, correction plots and rollout outcomes"
+        }
+      ]
+    },
+    "2610.09857": {
+      "verified": "2026-12-01",
+      "status": "unknown",
+      "hardwareStatus": "Insta360 X5 and Insight9 recordings on AGIbot G2",
+      "softwareStatus": "Task comparison videos available; code and dataset pending acceptance",
+      "notes": [
+        "Paper reports 86 recordings across 15 real tabletop tasks, plus nine listed simulated entries, with separate executed tool-center-point references.",
+        "AprilVINS estimates a local AprilTag layout and uses it with fisheye visual-inertial poses. Results include both tracking accuracy and completion."
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2610.09857v1#S3",
+          "section": "Sections III and IV describe the benchmark and AprilVINS estimator"
+        },
+        {
+          "url": "https://mild-web.github.io/#event-zooms",
+          "section": "Public real-task comparison videos and pending-release statement"
         }
       ]
     }
