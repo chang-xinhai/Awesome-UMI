@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Primary-source audit of existing Awesome-UMI works. Unknown is distinct from none. Prices and mass require scope; paper-level statistics are not cross-paper rankings.",
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-04",
   "works": {
     "2402.10329": {
       "id": "2402.10329",
@@ -1561,39 +1561,45 @@
     "resource-a5f0f380d8": {
       "id": "resource-a5f0f380d8",
       "name": "Orbbec UMI Finger / Gripper",
-      "verified": "2026-10-16",
+      "verified": "2026-12-04",
       "form": "Handheld",
       "interfaceForms": [
         "Handheld"
       ],
-      "poseTracking": "Mono SLAM cameras + IMU",
-      "vision": "Fisheye RGB + mono SLAM",
+      "poseTracking": "Dedicated global-shutter SLAM camera + IMU",
+      "vision": "Fisheye RGB and a dedicated monochrome SLAM camera",
       "observationSignals": [
         "Vision",
         "IMU",
-        "Proprioception"
+        "Proprioception",
+        "Tactile"
       ],
       "tactile": {
-        "status": "unknown",
-        "type": null
+        "status": "present",
+        "type": "Vendor-documented fingertip tactile integration",
+        "note": "Published sample tree exposes camera, IMU, audio and gripper-state payloads. A standalone tactile stream was not verified."
       },
       "forceTorque": {
         "status": "unknown",
         "type": null
       },
       "actionSpace": "Pose + gripper opening",
-      "hardwareAvailability": "Design source not verified",
+      "hardwareAvailability": "Commercial source with a public logged-sensor sample",
       "mass": null,
       "evidence": [
         {
           "url": "https://www.orbbec.com/robot-free-data-collection/",
           "section": "Official product specifications"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Orbbec/UMI-Finger-V1",
+          "section": "Author dataset card with SLAM imager, RGB and synchronization specifications"
         }
       ],
       "display": {
         "form": "Handheld",
-        "tracking": "Mono SLAM cameras + IMU",
-        "vision": "Fisheye RGB + mono SLAM",
+        "tracking": "Dedicated global-shutter SLAM camera + IMU",
+        "vision": "Fisheye RGB and a dedicated monochrome SLAM camera",
         "actions": "Pose + gripper opening"
       }
     },
@@ -5242,6 +5248,134 @@
         "tracking": "External vision + fiducials",
         "vision": "External RGB with optional wrist fisheye",
         "actions": "6-DoF jaw pose and aperture"
+      }
+    },
+    "2612.00125": {
+      "id": "2612.00125",
+      "name": "SwapBot In The Wild",
+      "verified": "2026-12-04",
+      "form": "Handheld",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "T265 onboard tracking or OAK-D SR offline UMI SLAM",
+      "vision": "170° fisheye RGB and close-view monocular camera",
+      "observationSignals": [
+        "Vision",
+        "Tactile",
+        "Proprioception"
+      ],
+      "tactile": {
+        "status": "present",
+        "type": "Distributed resistive tactile array"
+      },
+      "forceTorque": {
+        "status": "unknown",
+        "type": null
+      },
+      "actionSpace": "Metric 6-DoF tool pose and learned tactile targets",
+      "hardwareAvailability": "Research interface; project videos and hardware description",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2612.00125v1#S3.SS1.SSS0.Px3",
+          "section": "Camera configurations and Vive-referenced tracking evaluation"
+        },
+        {
+          "url": "https://personalrobotics.github.io/SwapBot-Wild/#dataset",
+          "section": "Handheld data-collection demonstrations"
+        }
+      ],
+      "display": {
+        "form": "Handheld",
+        "tracking": "T265 onboard tracking or OAK-D SR offline UMI SLAM",
+        "vision": "170° fisheye RGB and close-view monocular camera",
+        "actions": "Metric 6-DoF tool pose and learned tactile targets"
+      }
+    },
+    "2612.02910": {
+      "id": "2612.02910",
+      "name": "EXOperation",
+      "verified": "2026-12-04",
+      "form": "Wearable",
+      "interfaceForms": [
+        "Wearable"
+      ],
+      "poseTracking": "Direct hand and arm joint encoders",
+      "vision": "Two wrist fisheye cameras and an external ZED stereo pair",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "tactile": {
+        "status": "unknown",
+        "type": null
+      },
+      "forceTorque": {
+        "status": "unknown",
+        "type": null
+      },
+      "actionSpace": "11 hand + 7 arm joints per side on the deployment robot",
+      "hardwareAvailability": "Author-described prototype; no linked reusable build package",
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2612.02910v1#S3",
+          "section": "Wearable hand, gravity-compensated arm and sensing"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.02910v1#S4",
+          "section": "Real capture, replay and learned policy evaluation"
+        }
+      ],
+      "display": {
+        "form": "Wearable",
+        "tracking": "Direct hand and arm joint encoders",
+        "vision": "Two wrist fisheye cameras and an external ZED stereo pair",
+        "actions": "11 hand + 7 arm joints per side on the deployment robot"
+      }
+    },
+    "resource-1fb0cf7053": {
+      "id": "resource-1fb0cf7053",
+      "name": "I2RT Yumi",
+      "verified": "2026-12-04",
+      "form": "Handheld",
+      "interfaceForms": [
+        "Handheld"
+      ],
+      "poseTracking": "External Vive tracker or Quest controller (vendor options)",
+      "vision": "USB global-shutter fisheye",
+      "observationSignals": [
+        "Vision",
+        "Proprioception"
+      ],
+      "tactile": {
+        "status": "unknown",
+        "type": null
+      },
+      "forceTorque": {
+        "status": "unknown",
+        "type": null
+      },
+      "actionSpace": "6-DoF gripper pose and passive encoder jaw opening",
+      "hardwareAvailability": "Commercial source; public SDK, robot model and visualization meshes",
+      "evidence": [
+        {
+          "url": "https://i2rt.com/products/yumi",
+          "section": "Hardware, pose-tracker options and product availability"
+        },
+        {
+          "url": "https://github.com/i2rt-robotics/i2rt/tree/main/i2rt/yumi",
+          "section": "Vive-based public RGB and passive encoder recording implementation"
+        },
+        {
+          "url": "https://github.com/i2rt-robotics/i2rt/tree/main/i2rt/robot_models/yumi",
+          "section": "Released URDF/MJCF and meshes"
+        }
+      ],
+      "display": {
+        "form": "Handheld",
+        "tracking": "External Vive tracker or Quest controller (vendor options)",
+        "vision": "USB global-shutter fisheye",
+        "actions": "6-DoF gripper pose and passive encoder jaw opening"
       }
     }
   },

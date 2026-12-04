@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verified": "2026-12-01",
+  "verified": "2026-12-04",
   "scope": "Source-backed dataset attributes. Unknown fields are null. Reported and released scale retain their separate sources.",
   "records": {
     "2606.10244": {
@@ -4308,10 +4308,10 @@
     "resource-53400ed7f1": {
       "id": "resource-53400ed7f1",
       "name": "Starpilot Mobile UMI Samples",
-      "verified": "2026-11-21",
+      "verified": "2026-12-04",
       "datasetUrl": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples",
       "access": "Public files",
-      "accessNote": "No login required to view release. The data card uses the license label “other”.",
+      "accessNote": "Three public test-rig captures with original-resolution rebuilt and privacy-reviewed videos. The publisher labels license as “other”.",
       "license": null,
       "formats": [
         "LeRobot v3.0",
@@ -4334,29 +4334,30 @@
       ],
       "reportedScale": {},
       "publicScale": {
-        "episodes": 14,
-        "scope": "Long field samples"
+        "episodes": 3,
+        "tasks": 3,
+        "scope": "Kitting, boxing and open-ended bench test-rig episodes"
       },
       "scopeNotes": [
-        "As of the 2026-11-20 snapshot, the 14 long field clips total about 85 minutes. Five older short test-rig episodes are listed separately.",
-        "Full-rate exported clips are 30 fps. The test-rig captures include lower-resolution recordings, and some field source clips were collected below the export rate.",
-        "Head stereo views share a device. Both wrist streams are separate views. The release documents calibration and clock fits. Ground-truth depth/disparity labels are not listed."
+        "The prior long field clips were removed on December 1. The three current episodes were rebuilt on December 3 at 1920×1200 with publisher-applied face blurring where needed.",
+        "Each episode includes four video streams. Left and right head views share a stereo device. Raw IMU, calibration, synchronization, poses and jaw commands remain available.",
+        "These three test-rig samples use a gravity-aligned z-up world frame. The card describes a separate convention for the withdrawn long-clip layout."
       ],
       "sources": [
         {
           "url": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples",
-          "supports": "Current sample list, field observations, license tag and 14-clip/85-minute scope",
-          "checked": "2026-11-21"
+          "supports": "Publisher revision notes and current three-episode inventory",
+          "checked": "2026-12-04"
         },
         {
-          "url": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples/blob/main/mumi_dishwasher/manifest.json",
-          "supports": "MUMI dishwasher SHA-256 manifest, both head stream names, calibration and sync records",
-          "checked": "2026-11-21"
+          "url": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples/blob/main/mumi_mobile_umi_test_3_ep1/manifest.json",
+          "supports": "Kitting checksum manifest, sensors and time alignment",
+          "checked": "2026-12-04"
         },
         {
-          "url": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples/commits/main",
-          "supports": "Dated first full-resolution release and same-day calibration files",
-          "checked": "2026-11-21"
+          "url": "https://huggingface.co/datasets/starpilot-ai/starpilot-mobile-umi-samples/tree/main",
+          "supports": "Current ungated episodes and archives",
+          "checked": "2026-12-04"
         }
       ],
       "unknownFields": [
@@ -4673,7 +4674,7 @@
     "resource-02d462b7c6": {
       "id": "resource-02d462b7c6",
       "name": "UMI Excavator",
-      "verified": "2026-11-24",
+      "verified": "2026-12-04",
       "datasetUrl": "https://huggingface.co/datasets/amichaelyu/umi-excavator",
       "access": "Public download",
       "accessNote": "The public release contains raw handheld recordings and a training selection manifest.",
@@ -4702,7 +4703,8 @@
       },
       "scopeNotes": [
         "The author data card reports 85 physical demonstrations and about nine minutes of capture. The published models use 42 training recordings and four holdout recordings.",
-        "The raw files do not include measured excavator joint angles. The training targets are derived from vision, inertial smoothing, and IK in a MuJoCo twin."
+        "The raw files do not include measured excavator joint angles. The training targets are derived from vision, inertial smoothing, and IK in a MuJoCo twin.",
+        "The publisher separately offers a manual-approval archive with policy training labels and paired fixed-camera AprilTag poses and SLAM reconstructions. The 85-demonstration file inventory above describes the original public sample."
       ],
       "unknownFields": [
         "Dataset licence",
@@ -4726,6 +4728,11 @@
           "supports": "Author collection, retargeting, and training pipeline",
           "checked": "2026-11-24",
           "published": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/excavator-umi/data",
+          "supports": "Manual-gated training and paired-capture archive metadata",
+          "checked": "2026-12-04"
         }
       ],
       "evidenceLevel": "Author paper / open data card and file index",
@@ -5227,6 +5234,153 @@
       "unknownFields": [
         "Data reuse license",
         "A single shared sampling rate"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-bcbe272eac": {
+      "id": "resource-bcbe272eac",
+      "name": "Orbbec UMI F-3 Bimanual Sensor Capture",
+      "verified": "2026-12-04",
+      "datasetUrl": "https://huggingface.co/datasets/Orbbec/UMI-Finger-V1",
+      "access": "Public raw sample",
+      "accessNote": "Public files and metadata are directly listed by the publisher.",
+      "license": "Apache-2.0",
+      "formats": [
+        "MP4",
+        "WAV",
+        "CSV",
+        "YAML",
+        "JSON"
+      ],
+      "fps": null,
+      "observations": [
+        "Four head camera streams",
+        "Wrist RGB and monochrome camera video",
+        "Timestamp CSVs, IMU, audio and bilateral gripper state",
+        "Camera and IMU calibrations"
+      ],
+      "action": "Raw gripper state and timestamped sensing",
+      "embodiments": [
+        "EGO-4B head rig and left/right Orbbec UMI F-3 devices"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "scope": "One timestamped capture session, split into two parts per device"
+      },
+      "scopeNotes": [
+        "Video, audio, gripper CSVs, and device calibrations are present. The inspected file tree did not verify reconstructed pose labels or a standalone tactile stream.",
+        "The device sheet advertises 30/60 fps modes, but this field is not a single agreed dataset frame rate."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/Orbbec/UMI-Finger-V1",
+          "supports": "Publisher data card, device types and license",
+          "checked": "2026-12-04"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Orbbec/UMI-Finger-V1/tree/main",
+          "supports": "Three device folders with calibration, timestamps and recording payloads",
+          "checked": "2026-12-04"
+        }
+      ],
+      "unknownFields": [
+        "Reconstructed trajectories, action labels and standalone tactile recording"
+      ],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-73b931a33f": {
+      "id": "resource-73b931a33f",
+      "name": "UFACTORY xArm6 UMI Teleop Dataset",
+      "verified": "2026-12-04",
+      "datasetUrl": "https://huggingface.co/datasets/UFACTORY/xarm6_umi_datas",
+      "access": "Public files",
+      "accessNote": "Public files and metadata are directly listed by the publisher.",
+      "license": "Apache-2.0",
+      "formats": [
+        "LeRobot v3.0",
+        "Parquet",
+        "MP4"
+      ],
+      "fps": 60,
+      "observations": [
+        "1280×1280 fisheye RGB",
+        "Cartesian pose and gripper state"
+      ],
+      "action": "6-D Cartesian target with gripper command",
+      "embodiments": [
+        "UFACTORY xArm6 driven through UMI teleoperation"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "episodes": 52,
+        "frames": 32255,
+        "tasks": 1
+      },
+      "scopeNotes": [
+        "This is a robot teleoperation dataset. The linked code supports UMI devices and robot Cartesian control."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/UFACTORY/xarm6_umi_datas/blob/main/meta/info.json",
+          "supports": "Verified sample counts, sensor schema and 60 fps",
+          "checked": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/xArm-Developer/lerobot_robot_ufactory",
+          "supports": "Public UMI capture/teleoperation integration and robot support",
+          "checked": "2026-12-04"
+        }
+      ],
+      "unknownFields": [],
+      "evidenceLevel": "Official paper, data card, or public release manifest"
+    },
+    "resource-a54c2dd805": {
+      "id": "resource-a54c2dd805",
+      "name": "XTac-UMI G1 Pick and Place",
+      "verified": "2026-12-04",
+      "datasetUrl": "https://huggingface.co/datasets/Xense/xtac-umi-g1-pick-place-261201",
+      "access": "Public files",
+      "accessNote": "Public files and metadata are directly listed by the publisher.",
+      "license": "Apache-2.0",
+      "formats": [
+        "LeRobot v3.0",
+        "Parquet",
+        "MP4"
+      ],
+      "fps": 30,
+      "observations": [
+        "Stereo head RGB",
+        "Left and right wrist cameras",
+        "Four tactile camera views",
+        "Head and bilateral tool center point state"
+      ],
+      "action": "Bilateral TCP position, 6D rotation and gripper state; schema also lists head and dynamic features",
+      "embodiments": [
+        "Xense XTac-UMI G1 bimanual capture kit"
+      ],
+      "reportedScale": null,
+      "publicScale": {
+        "episodes": 100,
+        "frames": 55607,
+        "tasks": 1
+      },
+      "scopeNotes": [
+        "Publisher dataset name and sample metadata identify pick and place. Depth labels and a separate camera calibration payload are not specified in this dataset."
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/Xense/xtac-umi-g1-pick-place-261201/blob/main/meta/info.json",
+          "supports": "Verified scale, feature and camera-key schema",
+          "checked": "2026-12-04"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Xense/xtac-umi-g1-pick-place-261201/tree/main",
+          "supports": "Public parquet and video",
+          "checked": "2026-12-04"
+        }
+      ],
+      "unknownFields": [
+        "Camera calibration and metric depth reference"
       ],
       "evidenceLevel": "Official paper, data card, or public release manifest"
     }

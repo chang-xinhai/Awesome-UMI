@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-04",
   "criteria": {
     "open": "Verified hardware source with reuse rights plus licensed executable software.",
     "partial": "Some reusable artifacts exist, but hardware/software is incomplete, externally licensed or noncommercial / unspecified.",
@@ -1641,19 +1641,24 @@
       ]
     },
     "2606.13232": {
-      "verified": "2026-10-19",
+      "verified": "2026-12-04",
       "status": "partial",
       "hardwareStatus": "Public CAD, BOM and assembly instructions",
-      "softwareStatus": "Policy software not verified",
+      "softwareStatus": "Standalone policy code and dataset are not linked on the project page",
       "hardwareLicense": null,
       "softwareLicense": null,
       "notes": [
-        "Hardware repository contains STL/CAD files and build instructions; no reuse license is declared. Public hardware files do not establish a complete policy-code release."
+        "Hardware repository contains STL/CAD files and build instructions; no reuse license is declared. Public hardware files do not establish a complete policy-code release.",
+        "The project page names CoRL 2026 and links the hardware guide. The Dataset button has no download target."
       ],
       "evidence": [
         {
           "url": "https://github.com/wt-umi/WTUMI-Hardware",
           "section": "Build guide, CAD files and current repository license metadata"
+        },
+        {
+          "url": "https://wt-umi.github.io/WTUMI/assets/WTUMI-Hardware%20Guide.pdf",
+          "section": "Official hardware guide for the tactile wearable"
         }
       ]
     },
@@ -2660,24 +2665,27 @@
       ]
     },
     "2610.35862": {
-      "verified": "2026-10-30",
-      "status": "unknown",
-      "hardwareStatus": "Paper-described prototype; design release not verified",
-      "softwareStatus": "Code coming soon",
-      "hardwareLicense": null,
-      "softwareLicense": null,
+      "verified": "2026-12-04",
+      "status": "partial",
+      "hardwareStatus": "Public 3D-printable robot-free rig parts",
+      "softwareStatus": "Public capture, conversion and replay plus controller and policy code",
+      "softwareLicense": "Apache-2.0",
       "notes": [
-        "The project labels code coming soon; hardware, training code and datasets are not verified as released.",
-        "Force is measured by six-axis wrist F/T sensors; it is not evidence of fingertip tactile sensing. Robot evaluation covers three tasks."
+        "The repo includes a pretrained low-level controller and G1 deployment. Its high-level policy guide remains pending; no training recordings are linked.",
+        "Each UMI-style gripper uses a RealSense D405, Vive Tracker 3.0 and a six-axis F/T sensor. The sensors report wrist wrenches, not fingertip tactile images."
       ],
       "evidence": [
         {
-          "url": "https://louis-leee.github.io/FLoRe/",
-          "section": "Code coming-soon control and experiments"
+          "url": "https://github.com/amazon-far/FLoRe",
+          "section": "Release plan, deployment and license"
         },
         {
-          "url": "https://arxiv.org/html/2610.35862v1",
-          "section": "Data collection and experimental scope"
+          "url": "https://github.com/amazon-far/FLoRe/tree/main/third_party/UMI_collection",
+          "section": "Published capture, Zarr conversion and replay source"
+        },
+        {
+          "url": "https://github.com/amazon-far/FLoRe/blob/main/UMI_Hardware.zip",
+          "section": "Public STL archive for force-UMI gripper"
         }
       ]
     },
@@ -3461,14 +3469,15 @@
       ]
     },
     "resource-02d462b7c6": {
-      "verified": "2026-11-24",
+      "verified": "2026-12-04",
       "status": "partial",
       "hardwareStatus": "Public instructions and calibration",
       "softwareStatus": "Open source",
       "hardwareLicense": null,
       "softwareLicense": "MIT",
       "notes": [
-        "Repository includes recorder code, firmware, retargeting, fine-tuning and MuJoCo. A separate hardware licence was not established."
+        "Repository includes recorder code, firmware, retargeting, fine-tuning and MuJoCo. A separate hardware licence was not established.",
+        "The public 85-demonstration sample remains available; a separate training and paired AprilTag/SLAM archive requires approval."
       ],
       "evidence": [
         {
@@ -3478,6 +3487,10 @@
         {
           "url": "https://huggingface.co/datasets/amichaelyu/umi-excavator",
           "section": "Public demonstrations and training selection"
+        },
+        {
+          "url": "https://huggingface.co/datasets/excavator-umi/data",
+          "section": "Separate gated training and paired-capture archive"
         }
       ]
     },
@@ -3897,6 +3910,99 @@
         {
           "url": "https://mild-web.github.io/#event-zooms",
           "section": "Public real-task comparison videos and pending-release statement"
+        }
+      ]
+    },
+    "2612.00125": {
+      "verified": "2026-12-04",
+      "status": "unknown",
+      "hardwareStatus": "Tool prototypes, attachment examples and physical demonstrations",
+      "softwareStatus": "Project media and interactive examples; paper-specific code, CAD and data download unverified",
+      "softwareLicense": null,
+      "notes": [
+        "The paper reports 20.4 hours across eight tools. The author gallery demonstrates the workflow; the recordings and resulting model are not downloadable from the project page as checked.",
+        "Off-the-shelf T265 poses and offline OAK-D SR reconstruction reuse different tracking paths. Vive tracking is an evaluation reference."
+      ],
+      "evidence": [
+        {
+          "url": "https://personalrobotics.github.io/SwapBot-Wild/",
+          "section": "Author project, demos and disabled code button"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.00125v1#S3.SS1.SSS0.Px3",
+          "section": "Pose source and UMI SLAM reuse"
+        }
+      ]
+    },
+    "2612.02910": {
+      "verified": "2026-12-04",
+      "status": "unknown",
+      "hardwareStatus": "Paper-described wearable 3D-printed hand on a gravity-compensated robot arm",
+      "softwareStatus": "Author replay experiments; no separately released implementation identified",
+      "softwareLicense": null,
+      "notes": [
+        "The operator moves the deployment hand manually with finger-servo torque disabled. This is local teaching on the actual robot.",
+        "The reported hardware cost refers to one hand. Demonstration and replay use the same robot joint coordinates."
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2612.02910v1#S3",
+          "section": "Mechanical design and direct proprioceptive recording"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.02910v1#S4",
+          "section": "Robot replay and policy measurements"
+        }
+      ]
+    },
+    "resource-1fb0cf7053": {
+      "verified": "2026-12-04",
+      "status": "partial",
+      "hardwareStatus": "Commercial hardware; public URDF/MJCF and meshes for visualization",
+      "softwareStatus": "Public MIT acquisition code for Vive, jaw encoder and camera",
+      "softwareLicense": "MIT",
+      "notes": [
+        "The commercial product lists both Vive and Quest options. The verified Python module documents the Vive pipeline.",
+        "The pose tracker or controller is user supplied. The released meshes do not establish a hardware manufacturing release."
+      ],
+      "evidence": [
+        {
+          "url": "https://i2rt.com/products/yumi",
+          "section": "Tracking options and commercial product"
+        },
+        {
+          "url": "https://github.com/i2rt-robotics/i2rt/tree/main/i2rt/yumi",
+          "section": "Acquisition implementation and setup"
+        },
+        {
+          "url": "https://github.com/i2rt-robotics/i2rt/blob/main/LICENSE",
+          "section": "SDK license"
+        }
+      ],
+      "commercial": true
+    },
+    "2609.20659": {
+      "verified": "2026-12-04",
+      "status": "partial",
+      "hardwareStatus": "Uses a separate UMI rig and a single Franka for evaluation",
+      "softwareStatus": "Public Apache-2.0 training, Advantage annotation, collection adapters and robot evaluation source",
+      "softwareLicense": "Apache-2.0",
+      "notes": [
+        "No HIL-UMI recordings or checkpoints are included in the source release. The running collection loop needs an external recorder and hardware.",
+        "Policy inference during the collection workflow provides feedback to the demonstrator. The release separates recording, annotation, training and Franka deployment."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/HIL-UMI/HIL-UMI-Official",
+          "section": "Public implementation and release boundary"
+        },
+        {
+          "url": "https://github.com/HIL-UMI/HIL-UMI-Official/tree/main/collection",
+          "section": "Collection adapters and configurations"
+        },
+        {
+          "url": "https://github.com/HIL-UMI/HIL-UMI-Official/tree/main/evaluations",
+          "section": "Robot evaluation entry points"
         }
       ]
     }
